@@ -172,9 +172,18 @@ def save_numbered_pages(frames: list[Image.Image]) -> None:
 
 def render_preview(animations: list[dict[str, object]]) -> str:
     figures = "\n".join(
-        f'      <figure><img class="apng" src="apng/{item["file"]}" alt="{item["name"]}">'
-        f'<img class="sheet" src="sheets/{item["sheet_file"]}" alt="{item["name"]} frames">'
-        f'<figcaption>{item["file"]}</figcaption></figure>'
+        f'      <article class="clip" id="{item["file"][:-4]}">'
+        f'<header><a href="#{item["file"][:-4]}">{item["start"]:03d}-{item["end"]:03d}</a>'
+        f'<strong>{item["name"]}</strong><span>{item["frames"]} frames</span></header>'
+        f'<div class="media"><div class="playback"><img src="apng/{item["file"]}" alt="{item["name"]}">'
+        f'<a href="apng/{item["file"]}">apng</a><a href="strips/{item["strip_file"]}">strip</a>'
+        f'<a href="sheets/{item["sheet_file"]}">sheet</a></div>'
+        f'<img class="sheet" src="sheets/{item["sheet_file"]}" alt="{item["name"]} frames"></div>'
+        f'</article>'
+        for item in animations
+    )
+    nav = "\n".join(
+        f'      <a href="#{item["file"][:-4]}">{item["start"]:03d}-{item["end"]:03d}</a>'
         for item in animations
     )
     return f"""<!doctype html>
@@ -184,59 +193,160 @@ def render_preview(animations: list[dict[str, object]]) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Clippy Animation Splits</title>
     <style>
+      :root {{
+        color-scheme: light;
+        --border: #d7d7d7;
+        --panel: #fff;
+        --muted: #666;
+      }}
+
       body {{
-        margin: 24px;
+        margin: 0;
         background: #f5f5f5;
         color: #222;
         font-family: system-ui, sans-serif;
       }}
 
+      .top {{
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 14px 20px 12px;
+        background: rgba(245, 245, 245, 0.96);
+        border-bottom: 1px solid var(--border);
+      }}
+
       h1 {{
-        margin: 0 0 16px;
+        margin: 0 0 10px;
         font-size: 20px;
         font-weight: 650;
       }}
 
-      .grid {{
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(1040px, 1fr));
-        gap: 16px;
+      nav {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
       }}
 
-      figure {{
+      nav a,
+      .playback a {{
+        color: #1f4d7a;
+        text-decoration: none;
+      }}
+
+      nav a {{
+        padding: 2px 6px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 12px;
+      }}
+
+      .clips {{
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+      }}
+
+      .clip {{
         margin: 0;
         padding: 12px;
-        background: white;
-        border: 1px solid #ddd;
+        background: var(--panel);
+        border: 1px solid var(--border);
         border-radius: 6px;
+      }}
+
+      header {{
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 10px;
+      }}
+
+      header a {{
+        color: #1f4d7a;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 13px;
+        text-decoration: none;
+      }}
+
+      header strong {{
+        font-size: 15px;
+      }}
+
+      header span {{
+        color: var(--muted);
+        font-size: 13px;
+      }}
+
+      .media {{
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
       }}
 
       img {{
         image-rendering: auto;
       }}
 
-      .apng {{
+      .playback {{
+        width: 124px;
+        flex: 0 0 auto;
+      }}
+
+      .playback img {{
+        display: block;
         width: 124px;
         height: 93px;
-        margin-right: 16px;
-        vertical-align: top;
+        margin-bottom: 8px;
+        background:
+          linear-gradient(45deg, #ddd 25%, transparent 25%),
+          linear-gradient(-45deg, #ddd 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #ddd 75%),
+          linear-gradient(-45deg, transparent 75%, #ddd 75%);
+        background-color: #fff;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        background-size: 16px 16px;
+      }}
+
+      .playback a {{
+        display: inline-block;
+        margin-right: 8px;
+        font-size: 12px;
       }}
 
       .sheet {{
         width: 992px;
-        max-width: calc(100% - 150px);
+        max-width: calc(100vw - 210px);
         height: auto;
+        border: 1px solid var(--border);
       }}
 
-      figcaption {{
-        margin-top: 8px;
-        font-size: 13px;
+      @media (max-width: 760px) {{
+        .media {{
+          display: block;
+        }}
+
+        .playback {{
+          width: auto;
+          margin-bottom: 10px;
+        }}
+
+        .sheet {{
+          max-width: 100%;
+        }}
       }}
     </style>
   </head>
   <body>
-    <h1>Clippy Animation Splits</h1>
-    <main class="grid">
+    <section class="top">
+      <h1>Clippy Animation Splits</h1>
+      <nav>
+{nav}
+      </nav>
+    </section>
+    <main class="clips">
 {figures}
     </main>
   </body>
@@ -291,7 +401,9 @@ def main() -> None:
         "animations": animations,
     }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (OUT_DIR / "preview.html").write_text(render_preview(animations), encoding="utf-8")
+    html = render_preview(animations)
+    (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
+    (OUT_DIR / "preview.html").write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":

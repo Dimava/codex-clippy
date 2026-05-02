@@ -11,7 +11,7 @@ Generated files are written to `.out/animations/`:
 - `strips/animation-XX-strip.png`: transparent horizontal strips.
 - `sheets/animation-XX-sheet.png`: 5-column contact sheets for easier review.
 - `manifest.json`: grid metadata and output file list.
-- `preview.html`: browser preview for scanning the APNG files and sheets.
+- `index.html`: browser preview for scanning every APNG and review sheet.
 
 Regenerate the split files with:
 
