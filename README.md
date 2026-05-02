@@ -23,8 +23,16 @@ New-Item -ItemType Directory -Force .out/source
 tar -xf C:\Users\Dimava\Downloads\clippitMS.zip -C .out/source
 Copy-Item .out/decompress.wasm .out/source/decompress.wasm
 python scripts/split-clippy-animations.py
+python scripts/build-clippy-pet.py
 ```
 
 `decompress.wasm` is the Microsoft Agent image decompressor from
 `computernewb/MSAgent-Chat`; it is kept in `.out/source/` with the local ACS
 input because `.out/` is ignored.
+
+`build-clippy-pet.py` maps selected ACS animations into the Codex pet atlas
+states and installs the custom pet package at:
+
+```text
+${CODEX_HOME:-$HOME/.codex}/pets/clippy/
+```
