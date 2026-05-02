@@ -87,11 +87,9 @@ const ROW_SPECS: RowSpec[] = [
 
 Rules for editing:
 
-- The 9 row states and their row indices (0-8) are fixed by the `/hatch` spec — don't reorder them or rename the states.
-- `frame count` per row is up to 8; fewer frames is fine. The script uses `sampleIndices` to pick frames evenly across the source animation, so a 60-frame source becomes 8 evenly-spaced poses.
-- `ACS animation name` must be one of the 43 names in `assets/animations/manifest.json` (also visible as filenames in `assets/animations/webp/`, e.g. `01-GESTURELEFT`, `41-IDLEATOM`). Common useful ones: `IDLE1_1`, `IDLEATOM`, `IDLEROPEPILE`, `IDLESNOOZE`, `WAVE`, `GREETING`, `GETATTENTION`, `ALERT`, `THINKING`, `WRITING`, `PROCESSING`, `SEARCHING`, `CHECKINGSOMETHING`, `EXPLAIN`, `SAVE`, `PRINT`, `SENDMAIL`, `EMPTYTRASH`, `CONGRATULATE`, `GOODBYE`.
+- Row state names, row order, frame counts per row, atlas geometry, cell geometry, and any other shape requirements are owned by the `/hatch` skill. Treat the `/hatch` skill (`${CODEX_HOME:-$HOME/.codex}/skills/hatch-pet/SKILL.md`) as the authoritative spec and update the constants at the top of `scripts/build-clippy-pet.ts` (`CELL_W`, `CELL_H`, `COLUMNS`, `ROWS`, the inner-box and offset values inside `fitToCell`, and the `ROW_SPECS` row count/order) if that spec changes. Do not hardcode "rules" here that duplicate the skill.
+- `ACS animation name` must be one of the 43 names in `assets/animations/manifest.json` (also visible as filenames in `assets/animations/webp/`, e.g. `01-GESTURELEFT`, `41-IDLEATOM`).
+- The script samples frames evenly through each source animation via `sampleIndices`, so a long source animation becomes a smaller number of evenly-spaced poses.
 - After editing, re-run `bun scripts/build-clippy-pet.ts`. It writes `assets/pet/spritesheet.webp` + `pet.json` and installs them at `~/.codex/pets/clippy/`. To install under a different name, change the `id` in the generated `pet.json` (or edit it in the script before re-running) and move the folder to `~/.codex/pets/<your-name>/`.
 
-Geometry is fixed by `/hatch`: 8 columns x 9 rows, 192x208 cells, total atlas 1536x1872. The `fitToCell` function trims alpha, scales to fit a 172x160 inner box (1.45x max upscale) using nearest-neighbor, and centers with a 14 px vertical offset. Adjust those constants if a different source character has different proportions.
-
-The pipeline is: read the animations manifest -> for each row, pick frames from one source animation -> trim/scale/center each frame into a 192x208 cell -> composite into the 8x9 atlas -> write PNG, lossless WebP, and a labeled contact sheet for QA. No `$imagegen` involved.
+The pipeline is: read the animations manifest -> for each row, pick frames from one source animation -> trim/scale/center each frame into a cell -> composite into the atlas -> write PNG, lossless WebP, and a labeled contact sheet for QA. No `$imagegen` involved.
