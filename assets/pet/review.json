@@ -1,0 +1,461 @@
+{
+  "atlas": ".out/pet/final/spritesheet.png",
+  "spritesheet_webp": ".out/pet/final/spritesheet.webp",
+  "contact_sheet": ".out/pet/qa/contact-sheet.png",
+  "pet_dir": "C:\\Users\\Dimava\\.codex\\pets\\clippy",
+  "rows": [
+    {
+      "state": "idle",
+      "row": 0,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "IDLE1_1",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/idle/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "IDLE1_1",
+          "source_frame": 9,
+          "image_index": 61,
+          "cell": ".out/pet/frames/idle/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "IDLE1_1",
+          "source_frame": 18,
+          "image_index": 70,
+          "cell": ".out/pet/frames/idle/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "IDLE1_1",
+          "source_frame": 26,
+          "image_index": 78,
+          "cell": ".out/pet/frames/idle/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "IDLE1_1",
+          "source_frame": 35,
+          "image_index": 87,
+          "cell": ".out/pet/frames/idle/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "IDLE1_1",
+          "source_frame": 43,
+          "image_index": 0,
+          "cell": ".out/pet/frames/idle/05.png"
+        }
+      ]
+    },
+    {
+      "state": "running-right",
+      "row": 1,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running-right/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 3,
+          "image_index": 26,
+          "cell": ".out/pet/frames/running-right/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 6,
+          "image_index": 29,
+          "cell": ".out/pet/frames/running-right/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 8,
+          "image_index": 31,
+          "cell": ".out/pet/frames/running-right/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 10,
+          "image_index": 33,
+          "cell": ".out/pet/frames/running-right/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 12,
+          "image_index": 29,
+          "cell": ".out/pet/frames/running-right/05.png"
+        },
+        {
+          "column": 6,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 15,
+          "image_index": 26,
+          "cell": ".out/pet/frames/running-right/06.png"
+        },
+        {
+          "column": 7,
+          "source_animation": "GESTURERIGHT",
+          "source_frame": 17,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running-right/07.png"
+        }
+      ]
+    },
+    {
+      "state": "running-left",
+      "row": 2,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running-left/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 3,
+          "image_index": 2,
+          "cell": ".out/pet/frames/running-left/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 5,
+          "image_index": 4,
+          "cell": ".out/pet/frames/running-left/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 7,
+          "image_index": 6,
+          "cell": ".out/pet/frames/running-left/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 10,
+          "image_index": 9,
+          "cell": ".out/pet/frames/running-left/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 12,
+          "image_index": 11,
+          "cell": ".out/pet/frames/running-left/05.png"
+        },
+        {
+          "column": 6,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 14,
+          "image_index": 2,
+          "cell": ".out/pet/frames/running-left/06.png"
+        },
+        {
+          "column": 7,
+          "source_animation": "GESTURELEFT",
+          "source_frame": 16,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running-left/07.png"
+        }
+      ]
+    },
+    {
+      "state": "waving",
+      "row": 3,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "WAVE",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/waving/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "WAVE",
+          "source_frame": 10,
+          "image_index": 204,
+          "cell": ".out/pet/frames/waving/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "WAVE",
+          "source_frame": 18,
+          "image_index": 212,
+          "cell": ".out/pet/frames/waving/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "WAVE",
+          "source_frame": 27,
+          "image_index": 0,
+          "cell": ".out/pet/frames/waving/03.png"
+        }
+      ]
+    },
+    {
+      "state": "jumping",
+      "row": 4,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "GETATTENTION",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/jumping/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "GETATTENTION",
+          "source_frame": 7,
+          "image_index": 182,
+          "cell": ".out/pet/frames/jumping/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "GETATTENTION",
+          "source_frame": 13,
+          "image_index": 186,
+          "cell": ".out/pet/frames/jumping/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "GETATTENTION",
+          "source_frame": 18,
+          "image_index": 190,
+          "cell": ".out/pet/frames/jumping/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "GETATTENTION",
+          "source_frame": 24,
+          "image_index": 0,
+          "cell": ".out/pet/frames/jumping/04.png"
+        }
+      ]
+    },
+    {
+      "state": "failed",
+      "row": 5,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "ALERT",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/failed/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "ALERT",
+          "source_frame": 4,
+          "image_index": 132,
+          "cell": ".out/pet/frames/failed/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "ALERT",
+          "source_frame": 6,
+          "image_index": 134,
+          "cell": ".out/pet/frames/failed/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "ALERT",
+          "source_frame": 9,
+          "image_index": 137,
+          "cell": ".out/pet/frames/failed/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "ALERT",
+          "source_frame": 12,
+          "image_index": 154,
+          "cell": ".out/pet/frames/failed/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "ALERT",
+          "source_frame": 15,
+          "image_index": 157,
+          "cell": ".out/pet/frames/failed/05.png"
+        },
+        {
+          "column": 6,
+          "source_animation": "ALERT",
+          "source_frame": 17,
+          "image_index": 159,
+          "cell": ".out/pet/frames/failed/06.png"
+        },
+        {
+          "column": 7,
+          "source_animation": "ALERT",
+          "source_frame": 20,
+          "image_index": 0,
+          "cell": ".out/pet/frames/failed/07.png"
+        }
+      ]
+    },
+    {
+      "state": "waiting",
+      "row": 6,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/waiting/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 8,
+          "image_index": 60,
+          "cell": ".out/pet/frames/waiting/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 15,
+          "image_index": 67,
+          "cell": ".out/pet/frames/waiting/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 23,
+          "image_index": 75,
+          "cell": ".out/pet/frames/waiting/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 30,
+          "image_index": 82,
+          "cell": ".out/pet/frames/waiting/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "IDLESIDETOSIDE",
+          "source_frame": 37,
+          "image_index": 0,
+          "cell": ".out/pet/frames/waiting/05.png"
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "row": 7,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "PROCESSING",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "PROCESSING",
+          "source_frame": 8,
+          "image_index": 283,
+          "cell": ".out/pet/frames/running/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "PROCESSING",
+          "source_frame": 16,
+          "image_index": 291,
+          "cell": ".out/pet/frames/running/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "PROCESSING",
+          "source_frame": 23,
+          "image_index": 298,
+          "cell": ".out/pet/frames/running/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "PROCESSING",
+          "source_frame": 31,
+          "image_index": 306,
+          "cell": ".out/pet/frames/running/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "PROCESSING",
+          "source_frame": 38,
+          "image_index": 0,
+          "cell": ".out/pet/frames/running/05.png"
+        }
+      ]
+    },
+    {
+      "state": "review",
+      "row": 8,
+      "frames": [
+        {
+          "column": 0,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/review/00.png"
+        },
+        {
+          "column": 1,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 12,
+          "image_index": 415,
+          "cell": ".out/pet/frames/review/01.png"
+        },
+        {
+          "column": 2,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 23,
+          "image_index": 426,
+          "cell": ".out/pet/frames/review/02.png"
+        },
+        {
+          "column": 3,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 33,
+          "image_index": 436,
+          "cell": ".out/pet/frames/review/03.png"
+        },
+        {
+          "column": 4,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 44,
+          "image_index": 447,
+          "cell": ".out/pet/frames/review/04.png"
+        },
+        {
+          "column": 5,
+          "source_animation": "CHECKINGSOMETHING",
+          "source_frame": 55,
+          "image_index": 0,
+          "cell": ".out/pet/frames/review/05.png"
+        }
+      ]
+    }
+  ]
+}
