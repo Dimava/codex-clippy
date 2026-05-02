@@ -4,6 +4,7 @@ import json
 import math
 import re
 import struct
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_SHEET = ROOT / "clippy-spritesheet.png"
 ACS_FILE = ROOT / ".out" / "source" / "CLIPPIT.ACS"
+ACS_IMAGE_DIR = ROOT / ".out" / "acs-images"
 OUT_DIR = ROOT / ".out" / "animations"
 APNG_DIR = OUT_DIR / "apng"
 STRIP_DIR = OUT_DIR / "strips"
@@ -154,22 +156,20 @@ def keyed_transparent(frame: Image.Image) -> Image.Image:
 
 
 def load_image_table() -> list[Image.Image]:
-    image = Image.open(SOURCE_SHEET).convert("RGBA")
-    expected_size = (COLS * CELL_WIDTH + 1, ROWS * CELL_HEIGHT)
-    if image.size != expected_size:
-        raise SystemExit(f"Unexpected source size {image.size}; expected {expected_size}")
+    subprocess.run(
+        ["node", str(ROOT / "scripts" / "extract-acs-images.mjs")],
+        cwd=ROOT,
+        check=True,
+    )
+    return [
+        Image.open(ACS_IMAGE_DIR / f"{index:03d}.png").convert("RGBA")
+        for index in range(COLS * ROWS)
+    ]
 
-    frames = []
-    for row in range(ROWS):
-        for col in range(COLS):
-            box = (
-                col * CELL_WIDTH,
-                row * CELL_HEIGHT,
-                (col + 1) * CELL_WIDTH,
-                (row + 1) * CELL_HEIGHT,
-            )
-            frames.append(keyed_transparent(image.crop(box)))
-    return frames
+
+def load_image_metadata() -> list[dict[str, object]]:
+    metadata_path = ACS_IMAGE_DIR / "images.json"
+    return json.loads(metadata_path.read_text(encoding="utf-8"))["images"]
 
 
 def checkerboard(size: tuple[int, int], block: int = 16) -> Image.Image:
@@ -228,6 +228,7 @@ def render_preview(records: list[dict[str, object]]) -> str:
         f'<strong>{record["name"]}</strong><span>{record["frame_count"]} frames, '
         f'{record["duration_ms"]} ms</span></header>'
         f'<div class="durations">durations: {record["duration_summary"]}</div>'
+        f'<details><summary>raw ACS JSON</summary><pre>{record["raw_json"]}</pre></details>'
         f'<div class="media"><div class="playback"><img src="apng/{record["apng_file"]}" '
         f'alt="{record["name"]}"><a href="apng/{record["apng_file"]}">apng</a>'
         f'<a href="strips/{record["strip_file"]}">strip</a>'
@@ -336,6 +337,26 @@ def render_preview(records: list[dict[str, object]]) -> str:
         font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       }}
 
+      details {{
+        margin: 0 0 10px;
+      }}
+
+      summary {{
+        cursor: pointer;
+        color: #1f4d7a;
+        font-size: 13px;
+      }}
+
+      pre {{
+        max-height: 260px;
+        overflow: auto;
+        padding: 10px;
+        background: #f7f7f7;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 12px;
+      }}
+
       .media {{
         display: flex;
         align-items: flex-start;
@@ -421,6 +442,7 @@ def duration_summary(durations_ms: list[int]) -> str:
 def main() -> None:
     animations = parse_acs(ACS_FILE)
     image_table = load_image_table()
+    image_metadata = load_image_metadata()
 
     for directory in (APNG_DIR, STRIP_DIR, SHEET_DIR):
         directory.mkdir(parents=True, exist_ok=True)
@@ -446,24 +468,44 @@ def main() -> None:
         save_strip(strip_path, frames)
         save_sheet(sheet_path, frames)
 
-        records.append(
+        frame_records = []
+        for frame_number, frame in enumerate(animation.frames, start=1):
+            frame_records.append(
+                {
+                    "frame": frame_number,
+                    "image_index": frame.image_index,
+                    "duration_cs": frame.duration_cs,
+                    "duration_ms": max(10, frame.duration_cs * 10),
+                    "image": image_metadata[frame.image_index] if frame.image_index >= 0 else None,
+                }
+            )
+        record = {
+            "name": animation.name,
+            "stem": stem,
+            "start_frame": start,
+            "end_frame": end,
+            "frame_count": len(frames),
+            "duration_ms": sum(durations_ms),
+            "duration_summary": duration_summary(durations_ms),
+            "transition": animation.transition,
+            "return_animation": animation.return_animation,
+            "apng_file": apng_path.name,
+            "strip_file": strip_path.name,
+            "sheet_file": sheet_path.name,
+            "image_indices": [frame.image_index for frame in animation.frames],
+            "durations_ms": durations_ms,
+            "frames": frame_records,
+        }
+        record["raw_json"] = json.dumps(
             {
-                "name": animation.name,
-                "stem": stem,
-                "start_frame": start,
-                "end_frame": end,
-                "frame_count": len(frames),
-                "duration_ms": sum(durations_ms),
-                "duration_summary": duration_summary(durations_ms),
-                "transition": animation.transition,
-                "return_animation": animation.return_animation,
-                "apng_file": apng_path.name,
-                "strip_file": strip_path.name,
-                "sheet_file": sheet_path.name,
-                "image_indices": [frame.image_index for frame in animation.frames],
-                "durations_ms": durations_ms,
-            }
+                "name": record["name"],
+                "transition": record["transition"],
+                "return_animation": record["return_animation"],
+                "frames": record["frames"],
+            },
+            indent=2,
         )
+        records.append(record)
         global_frame = end + 1
 
     manifest = {

@@ -21,5 +21,10 @@ Regenerate the split files with:
 ```powershell
 New-Item -ItemType Directory -Force .out/source
 tar -xf C:\Users\Dimava\Downloads\clippitMS.zip -C .out/source
+Copy-Item .out/decompress.wasm .out/source/decompress.wasm
 python scripts/split-clippy-animations.py
 ```
+
+`decompress.wasm` is the Microsoft Agent image decompressor from
+`computernewb/MSAgent-Chat`; it is kept in `.out/source/` with the local ACS
+input because `.out/` is ignored.
