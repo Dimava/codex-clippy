@@ -1,20 +1,25 @@
 # Codex Clippy
 
-This repo contains a copied Clippy spritesheet and a row-based animation splitter.
+This repo contains a copied Clippy spritesheet and a Microsoft Agent ACS-based
+animation splitter.
 
 The source image is `clippy-spritesheet.png`. It uses a regular `22 x 41` grid
-of `124 x 93` frames with a magenta background key.
+of `124 x 93` image-table entries with a magenta background key. The animation
+names, frame order, repeated frames, and frame durations come from `CLIPPIT.ACS`
+extracted to `.out/source/CLIPPIT.ACS`.
 
 Generated files are written to `.out/animations/`:
 
-- `apng/animation-XX.png`: animated PNG files, one per detected row.
-- `strips/animation-XX-strip.png`: transparent horizontal strips.
-- `sheets/animation-XX-sheet.png`: 5-column contact sheets for easier review.
+- `apng/*.png`: animated PNG files, one per ACS animation.
+- `strips/*-strip.png`: transparent horizontal strips.
+- `sheets/*-sheet.png`: 8-column contact sheets for easier review.
 - `manifest.json`: grid metadata and output file list.
 - `index.html`: browser preview for scanning every APNG and review sheet.
 
 Regenerate the split files with:
 
 ```powershell
+New-Item -ItemType Directory -Force .out/source
+tar -xf C:\Users\Dimava\Downloads\clippitMS.zip -C .out/source
 python scripts/split-clippy-animations.py
 ```

@@ -2,89 +2,145 @@ from __future__ import annotations
 
 import json
 import math
+import re
+import struct
+from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "clippy-spritesheet.png"
+SOURCE_SHEET = ROOT / "clippy-spritesheet.png"
+ACS_FILE = ROOT / ".out" / "source" / "CLIPPIT.ACS"
 OUT_DIR = ROOT / ".out" / "animations"
 APNG_DIR = OUT_DIR / "apng"
 STRIP_DIR = OUT_DIR / "strips"
 SHEET_DIR = OUT_DIR / "sheets"
-PAGES_DIR = OUT_DIR / "numbered-pages"
 
 CELL_WIDTH = 124
 CELL_HEIGHT = 93
 COLS = 22
 ROWS = 41
 BACKGROUND = (255, 0, 255, 255)
-FRAME_DURATION_MS = 80
 SHEET_COLS = 8
-PAGE_COLS = 5
-PAGE_ROWS = 5
-LABEL_HEIGHT = 16
 
 
-CLIPS = [
-    (1, 15, "greeting"),
-    (16, 57, "big-eyes"),
-    (58, 66, "fan-fold"),
-    (67, 103, "clipboard"),
-    (104, 110, "point"),
-    (111, 153, "reading"),
-    (154, 183, "tornado"),
-    (184, 207, "idle-blink"),
-    (208, 213, "peek-down"),
-    (214, 263, "paper-plane"),
-    (264, 274, "step-onto-scroll"),
-    (275, 309, "trumpet"),
-    (310, 326, "idle-look"),
-    (327, 330, "magnifier-pop"),
-    (331, 345, "idle-scan"),
-    (346, 358, "headphones"),
-    (359, 366, "write"),
-    (367, 379, "tear-paper"),
-    (380, 381, "reset"),
-    (382, 386, "glasses-drop"),
-    (387, 398, "tiny-on-page"),
-    (399, 407, "side-look"),
-    (408, 414, "walk"),
-    (415, 422, "stack-paper"),
-    (423, 428, "glasses-read"),
-    (429, 443, "bend"),
-    (444, 450, "flatten"),
-    (451, 457, "idle-blink"),
-    (458, 485, "sleep"),
-    (486, 500, "idle-loop"),
-    (501, 506, "loop-body"),
-    (507, 515, "atom"),
-    (516, 520, "idle-shift"),
-    (521, 540, "pencil-note"),
-    (541, 548, "paper-only"),
-    (549, 554, "glasses-on-page"),
-    (555, 576, "idle-blink"),
-    (577, 585, "magnifier"),
-    (586, 600, "idle-look"),
-    (601, 616, "headphones"),
-    (617, 631, "write"),
-    (632, 655, "tear-paper"),
-    (656, 675, "glasses-on-page"),
-    (676, 707, "stack-paper"),
-    (708, 725, "idle-wobble"),
-    (726, 750, "flatten"),
-    (751, 758, "idle-blink"),
-    (759, 804, "sleep"),
-    (805, 816, "idle-loop"),
-    (817, 825, "megaphone"),
-    (826, 846, "atom"),
-    (847, 853, "grab-note"),
-    (854, 879, "pencil-note"),
-    (880, 886, "grab-paper"),
-    (887, 898, "glasses-on-page"),
-    (899, 902, "idle-end"),
-]
+@dataclass
+class Frame:
+    image_index: int
+    duration_cs: int
+
+
+@dataclass
+class Animation:
+    name: str
+    transition: int
+    return_animation: str
+    frames: list[Frame]
+
+
+class Reader:
+    def __init__(self, data: bytes) -> None:
+        self.data = data
+
+    def u8(self, offset: int) -> int:
+        return self.data[offset]
+
+    def u16(self, offset: int) -> int:
+        return struct.unpack_from("<H", self.data, offset)[0]
+
+    def s16(self, offset: int) -> int:
+        return struct.unpack_from("<h", self.data, offset)[0]
+
+    def u32(self, offset: int) -> int:
+        return struct.unpack_from("<I", self.data, offset)[0]
+
+    def string(self, offset: int) -> tuple[str, int]:
+        length = self.u32(offset)
+        offset += 4
+        if length == 0:
+            return "", offset
+        value = self.data[offset : offset + length * 2].decode("utf-16le")
+        return value, offset + (length + 1) * 2
+
+
+def parse_acs(path: Path) -> list[Animation]:
+    if not path.exists():
+        raise SystemExit(
+            f"Missing {path}. Extract C:/Users/Dimava/Downloads/clippitMS.zip to .out/source first."
+        )
+
+    reader = Reader(path.read_bytes())
+    if reader.u32(0) != 0xABCDABC3:
+        raise SystemExit(f"{path} is not an ACS v2 file")
+
+    animation_list_offset = reader.u32(12)
+    animation_count = reader.u32(animation_list_offset)
+    offset = animation_list_offset + 4
+    locators = []
+    for _ in range(animation_count):
+        name, offset = reader.string(offset)
+        info_offset = reader.u32(offset)
+        info_size = reader.u32(offset + 4)
+        offset += 8
+        locators.append((name, info_offset, info_size))
+
+    animations = []
+    for name, info_offset, info_size in locators:
+        end = info_offset + info_size
+        offset = info_offset
+        uppercase_name, offset = reader.string(offset)
+        transition = reader.u8(offset)
+        offset += 1
+        return_animation, offset = reader.string(offset)
+        frame_count = reader.u16(offset)
+        offset += 2
+
+        frames = []
+        for _ in range(frame_count):
+            image_count = reader.u16(offset)
+            offset += 2
+            frame_images = []
+            for _ in range(image_count):
+                image_index = reader.u32(offset)
+                x_offset = reader.s16(offset + 4)
+                y_offset = reader.s16(offset + 6)
+                offset += 8
+                if x_offset != 0 or y_offset != 0:
+                    raise SystemExit(
+                        f"{name} uses image offsets that this sheet-based renderer cannot compose"
+                    )
+                frame_images.append(image_index)
+
+            if len(frame_images) > 1:
+                raise SystemExit(f"{name} has a frame with {len(frame_images)} images")
+
+            offset += 2
+            duration_cs = reader.u16(offset)
+            offset += 2
+            offset += 2
+
+            branch_count = reader.u8(offset)
+            offset += 1 + branch_count * 4
+
+            overlay_count = reader.u8(offset)
+            offset += 1
+            for _ in range(overlay_count):
+                has_region = reader.u8(offset + 5)
+                offset += 14
+                if has_region:
+                    region_size = reader.u32(offset)
+                    offset += 4 + region_size
+
+            frames.append(Frame(frame_images[0] if frame_images else -1, duration_cs))
+
+        if offset != end:
+            raise SystemExit(f"{name} parse ended at {offset:#x}; expected {end:#x}")
+
+        animations.append(Animation(uppercase_name or name, transition, return_animation, frames))
+
+    return animations
 
 
 def keyed_transparent(frame: Image.Image) -> Image.Image:
@@ -97,8 +153,8 @@ def keyed_transparent(frame: Image.Image) -> Image.Image:
     return rgba
 
 
-def load_frames() -> list[Image.Image]:
-    image = Image.open(SOURCE).convert("RGBA")
+def load_image_table() -> list[Image.Image]:
+    image = Image.open(SOURCE_SHEET).convert("RGBA")
     expected_size = (COLS * CELL_WIDTH + 1, ROWS * CELL_HEIGHT)
     if image.size != expected_size:
         raise SystemExit(f"Unexpected source size {image.size}; expected {expected_size}")
@@ -116,12 +172,27 @@ def load_frames() -> list[Image.Image]:
     return frames
 
 
-def save_apng(path: Path, frames: list[Image.Image]) -> None:
+def checkerboard(size: tuple[int, int], block: int = 16) -> Image.Image:
+    image = Image.new("RGBA", size, (255, 255, 255, 255))
+    draw = ImageDraw.Draw(image)
+    for y in range(0, size[1], block):
+        for x in range(0, size[0], block):
+            if (x // block + y // block) % 2 == 0:
+                draw.rectangle((x, y, x + block - 1, y + block - 1), fill=(230, 230, 230, 255))
+    return image
+
+
+def filename_stem(start: int, end: int, name: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-")
+    return f"{start:03d}-{end:03d}-{slug}"
+
+
+def save_apng(path: Path, frames: list[Image.Image], durations_ms: list[int]) -> None:
     frames[0].save(
         path,
         save_all=True,
         append_images=frames[1:],
-        duration=FRAME_DURATION_MS,
+        duration=durations_ms,
         loop=0,
         disposal=2,
     )
@@ -134,64 +205,43 @@ def save_strip(path: Path, frames: list[Image.Image]) -> None:
     strip.save(path)
 
 
-def checkerboard(size: tuple[int, int], block: int = 16) -> Image.Image:
-    image = Image.new("RGBA", size, (255, 255, 255, 255))
-    draw = ImageDraw.Draw(image)
-    for y in range(0, size[1], block):
-        for x in range(0, size[0], block):
-            if (x // block + y // block) % 2 == 0:
-                draw.rectangle((x, y, x + block - 1, y + block - 1), fill=(230, 230, 230, 255))
-    return image
-
-
 def save_sheet(path: Path, frames: list[Image.Image], cols: int = SHEET_COLS) -> None:
     rows = math.ceil(len(frames) / cols)
     sheet = checkerboard((cols * CELL_WIDTH, rows * CELL_HEIGHT))
+    draw = ImageDraw.Draw(sheet)
     for index, frame in enumerate(frames):
         x = index % cols * CELL_WIDTH
         y = index // cols * CELL_HEIGHT
         sheet.alpha_composite(frame, (x, y))
+        draw.text((x + 2, y + 2), f"{index + 1}", fill=(0, 0, 0, 255))
     sheet.convert("RGB").save(path)
 
 
-def save_numbered_pages(frames: list[Image.Image]) -> None:
-    PAGES_DIR.mkdir(parents=True, exist_ok=True)
-    page_size = PAGE_COLS * PAGE_ROWS
-    for start in range(0, len(frames), page_size):
-        page_frames = frames[start : start + page_size]
-        page = checkerboard((PAGE_COLS * CELL_WIDTH, PAGE_ROWS * (CELL_HEIGHT + LABEL_HEIGHT)))
-        draw = ImageDraw.Draw(page)
-        for index, frame in enumerate(page_frames):
-            x = index % PAGE_COLS * CELL_WIDTH
-            y = index // PAGE_COLS * (CELL_HEIGHT + LABEL_HEIGHT)
-            page.alpha_composite(frame, (x, y + LABEL_HEIGHT))
-            draw.text((x + 2, y + 1), f"{start + index + 1:03d}", fill=(0, 0, 0, 255))
-        end = start + len(page_frames)
-        page.convert("RGB").save(PAGES_DIR / f"page-{start + 1:03d}-{end:03d}.png")
-
-
-def render_preview(animations: list[dict[str, object]]) -> str:
-    figures = "\n".join(
-        f'      <article class="clip" id="{item["file"][:-4]}">'
-        f'<header><a href="#{item["file"][:-4]}">{item["start"]:03d}-{item["end"]:03d}</a>'
-        f'<strong>{item["name"]}</strong><span>{item["frames"]} frames</span></header>'
-        f'<div class="media"><div class="playback"><img src="apng/{item["file"]}" alt="{item["name"]}">'
-        f'<a href="apng/{item["file"]}">apng</a><a href="strips/{item["strip_file"]}">strip</a>'
-        f'<a href="sheets/{item["sheet_file"]}">sheet</a></div>'
-        f'<img class="sheet" src="sheets/{item["sheet_file"]}" alt="{item["name"]} frames"></div>'
-        f'</article>'
-        for item in animations
-    )
+def render_preview(records: list[dict[str, object]]) -> str:
     nav = "\n".join(
-        f'      <a href="#{item["file"][:-4]}">{item["start"]:03d}-{item["end"]:03d}</a>'
-        for item in animations
+        f'      <a href="#{record["stem"]}">{record["start_frame"]:03d}-{record["end_frame"]:03d}</a>'
+        for record in records
+    )
+    clips = "\n".join(
+        f'      <article class="clip" id="{record["stem"]}">'
+        f'<header><a href="#{record["stem"]}">{record["start_frame"]:03d}-{record["end_frame"]:03d}</a>'
+        f'<strong>{record["name"]}</strong><span>{record["frame_count"]} frames, '
+        f'{record["duration_ms"]} ms</span></header>'
+        f'<div class="durations">durations: {record["duration_summary"]}</div>'
+        f'<div class="media"><div class="playback"><img src="apng/{record["apng_file"]}" '
+        f'alt="{record["name"]}"><a href="apng/{record["apng_file"]}">apng</a>'
+        f'<a href="strips/{record["strip_file"]}">strip</a>'
+        f'<a href="sheets/{record["sheet_file"]}">sheet</a></div>'
+        f'<img class="sheet" src="sheets/{record["sheet_file"]}" alt="{record["name"]} frames"></div>'
+        f"</article>"
+        for record in records
     )
     return f"""<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clippy Animation Splits</title>
+    <title>Clippy ACS Animations</title>
     <style>
       :root {{
         color-scheme: light;
@@ -261,7 +311,7 @@ def render_preview(animations: list[dict[str, object]]) -> str:
         display: flex;
         align-items: baseline;
         gap: 10px;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
       }}
 
       header a {{
@@ -275,19 +325,21 @@ def render_preview(animations: list[dict[str, object]]) -> str:
         font-size: 15px;
       }}
 
-      header span {{
+      header span,
+      .durations {{
         color: var(--muted);
         font-size: 13px;
+      }}
+
+      .durations {{
+        margin-bottom: 10px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       }}
 
       .media {{
         display: flex;
         align-items: flex-start;
         gap: 14px;
-      }}
-
-      img {{
-        image-rendering: auto;
       }}
 
       .playback {{
@@ -341,52 +393,82 @@ def render_preview(animations: list[dict[str, object]]) -> str:
   </head>
   <body>
     <section class="top">
-      <h1>Clippy Animation Splits</h1>
+      <h1>Clippy ACS Animations</h1>
       <nav>
 {nav}
       </nav>
     </section>
     <main class="clips">
-{figures}
+{clips}
     </main>
   </body>
 </html>
 """
 
 
+def duration_summary(durations_ms: list[int]) -> str:
+    runs = []
+    start = 0
+    for index in range(1, len(durations_ms) + 1):
+        if index == len(durations_ms) or durations_ms[index] != durations_ms[start]:
+            length = index - start
+            suffix = f"x{length}" if length > 1 else ""
+            runs.append(f"{durations_ms[start]}{suffix}")
+            start = index
+    return ", ".join(runs)
+
+
 def main() -> None:
-    frames = load_frames()
+    animations = parse_acs(ACS_FILE)
+    image_table = load_image_table()
+
     for directory in (APNG_DIR, STRIP_DIR, SHEET_DIR):
         directory.mkdir(parents=True, exist_ok=True)
 
-    save_numbered_pages(frames)
+    records = []
+    global_frame = 1
+    for animation in animations:
+        start = global_frame
+        end = start + len(animation.frames) - 1
+        stem = filename_stem(start, end, animation.name)
+        frames = [
+            image_table[frame.image_index]
+            if frame.image_index >= 0
+            else Image.new("RGBA", (CELL_WIDTH, CELL_HEIGHT), (255, 0, 255, 0))
+            for frame in animation.frames
+        ]
+        durations_ms = [max(10, frame.duration_cs * 10) for frame in animation.frames]
 
-    animations = []
-    for start, end, name in CLIPS:
-        clip_frames = frames[start - 1 : end]
-        stem = f"{start:03d}-{end:03d}-{name}"
         apng_path = APNG_DIR / f"{stem}.png"
         strip_path = STRIP_DIR / f"{stem}-strip.png"
         sheet_path = SHEET_DIR / f"{stem}-sheet.png"
+        save_apng(apng_path, frames, durations_ms)
+        save_strip(strip_path, frames)
+        save_sheet(sheet_path, frames)
 
-        save_apng(apng_path, clip_frames)
-        save_strip(strip_path, clip_frames)
-        save_sheet(sheet_path, clip_frames)
-
-        animations.append(
+        records.append(
             {
-                "name": name,
-                "start": start,
-                "end": end,
-                "frames": len(clip_frames),
-                "file": apng_path.name,
+                "name": animation.name,
+                "stem": stem,
+                "start_frame": start,
+                "end_frame": end,
+                "frame_count": len(frames),
+                "duration_ms": sum(durations_ms),
+                "duration_summary": duration_summary(durations_ms),
+                "transition": animation.transition,
+                "return_animation": animation.return_animation,
+                "apng_file": apng_path.name,
                 "strip_file": strip_path.name,
                 "sheet_file": sheet_path.name,
+                "image_indices": [frame.image_index for frame in animation.frames],
+                "durations_ms": durations_ms,
             }
         )
+        global_frame = end + 1
 
     manifest = {
-        "source": SOURCE.name,
+        "source_sheet": SOURCE_SHEET.name,
+        "source_acs": str(ACS_FILE.relative_to(ROOT)).replace("\\", "/"),
         "source_size": [COLS * CELL_WIDTH + 1, ROWS * CELL_HEIGHT],
         "background": "#ff00ff",
         "grid": {
@@ -395,13 +477,12 @@ def main() -> None:
             "cell_width": CELL_WIDTH,
             "cell_height": CELL_HEIGHT,
         },
-        "assumption": "The sheet is read as one continuous left-to-right, top-to-bottom frame stream.",
-        "frame_duration_ms": FRAME_DURATION_MS,
+        "timing_source": "Microsoft Agent ACS frame durations, in centiseconds",
         "review_sheet_columns": SHEET_COLS,
-        "animations": animations,
+        "animations": records,
     }
+    html = render_preview(records)
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    html = render_preview(animations)
     (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
     (OUT_DIR / "preview.html").write_text(html, encoding="utf-8")
 
