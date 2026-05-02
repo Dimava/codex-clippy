@@ -62,6 +62,36 @@ Build is reproducible: re-running produces byte-identical outputs (modulo paths 
 
 ## /hatch skill compatibility
 
-`assets/pet/spritesheet.webp` and `assets/pet/pet.json` together form a Codex pet that satisfies the `hatch-pet` skill's acceptance criteria: 1536x1872 transparent atlas, 192x208 cells, the 9 standard rows (`idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, `review`). The atlas is built from sampled frames of specific ACS animations (see `ROW_SPECS` in `scripts/build-clippy-pet.ts`).
+`assets/pet/spritesheet.webp` and `assets/pet/pet.json` together form a Codex pet that satisfies the `hatch-pet` skill's acceptance criteria: 1536x1872 transparent atlas, 192x208 cells, the 9 standard rows (`idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, `review`).
 
 This pet is built by extraction + sampling, not by `$imagegen`. That bypasses the normal `/hatch` flow but produces a compatible artifact; do not run `/hatch` over this repo.
+
+## Build a custom pet from these animations
+
+The Clippy pet picks one ACS animation per row and samples evenly through its frames. To build a different pet from the same source — e.g. a "writing-focused Clippy" or a remix that uses different animations — edit `ROW_SPECS` in `scripts/build-clippy-pet.ts`:
+
+```ts
+const ROW_SPECS: RowSpec[] = [
+  // [state, row index, frame count, ACS animation name]
+  ["idle",          0, 6, "IDLE1_1"],
+  ["running-right", 1, 8, "GESTURERIGHT"],
+  ["running-left",  2, 8, "GESTURELEFT"],
+  ["waving",        3, 4, "WAVE"],
+  ["jumping",       4, 5, "GETATTENTION"],
+  ["failed",        5, 8, "ALERT"],
+  ["waiting",       6, 6, "IDLESIDETOSIDE"],
+  ["running",       7, 6, "PROCESSING"],
+  ["review",        8, 6, "CHECKINGSOMETHING"],
+];
+```
+
+Rules for editing:
+
+- The 9 row states and their row indices (0-8) are fixed by the `/hatch` spec — don't reorder them or rename the states.
+- `frame count` per row is up to 8; fewer frames is fine. The script uses `sampleIndices` to pick frames evenly across the source animation, so a 60-frame source becomes 8 evenly-spaced poses.
+- `ACS animation name` must be one of the 43 names in `assets/animations/manifest.json` (also visible as filenames in `assets/animations/webp/`, e.g. `01-GESTURELEFT`, `41-IDLEATOM`). Common useful ones: `IDLE1_1`, `IDLEATOM`, `IDLEROPEPILE`, `IDLESNOOZE`, `WAVE`, `GREETING`, `GETATTENTION`, `ALERT`, `THINKING`, `WRITING`, `PROCESSING`, `SEARCHING`, `CHECKINGSOMETHING`, `EXPLAIN`, `SAVE`, `PRINT`, `SENDMAIL`, `EMPTYTRASH`, `CONGRATULATE`, `GOODBYE`.
+- After editing, re-run `bun scripts/build-clippy-pet.ts`. It writes `assets/pet/spritesheet.webp` + `pet.json` and installs them at `~/.codex/pets/clippy/`. To install under a different name, change the `id` in the generated `pet.json` (or edit it in the script before re-running) and move the folder to `~/.codex/pets/<your-name>/`.
+
+Geometry is fixed by `/hatch`: 8 columns x 9 rows, 192x208 cells, total atlas 1536x1872. The `fitToCell` function trims alpha, scales to fit a 172x160 inner box (1.45x max upscale) using nearest-neighbor, and centers with a 14 px vertical offset. Adjust those constants if a different source character has different proportions.
+
+The pipeline is: read the animations manifest -> for each row, pick frames from one source animation -> trim/scale/center each frame into a 192x208 cell -> composite into the 8x9 atlas -> write PNG, lossless WebP, and a labeled contact sheet for QA. No `$imagegen` involved.
