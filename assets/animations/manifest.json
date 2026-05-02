@@ -1,5 +1,5 @@
 {
-  "source_acs": ".out/source/CLIPPIT.ACS",
+  "source_acs": "third-party/clippitMS/CLIPPIT.ACS",
   "background": "#ff00ff",
   "grid": {
     "columns": 22,
@@ -20,7 +20,7 @@
       "duration_summary": "100x9, 1200, 100, 450, 100x4",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "001-016-GESTURELEFT.png",
+      "webp_file": "001-016-GESTURELEFT.webp",
       "strip_file": "001-016-GESTURELEFT-strip.png",
       "sheet_file": "001-016-GESTURELEFT-sheet.png",
       "image_indices": [
@@ -601,7 +601,7 @@
       "duration_summary": "100x13, 450, 100x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "017-035-GESTUREDOWN.png",
+      "webp_file": "017-035-GESTUREDOWN.webp",
       "strip_file": "017-035-GESTUREDOWN-strip.png",
       "sheet_file": "017-035-GESTUREDOWN-sheet.png",
       "image_indices": [
@@ -1287,7 +1287,7 @@
       "duration_summary": "100x9, 1200, 100, 550, 100x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "036-052-GESTURERIGHT.png",
+      "webp_file": "036-052-GESTURERIGHT.webp",
       "strip_file": "036-052-GESTURERIGHT-strip.png",
       "sheet_file": "036-052-GESTURERIGHT-sheet.png",
       "image_indices": [
@@ -1903,7 +1903,7 @@
       "duration_summary": "100x9, 1200, 100x7",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "053-069-GESTUREUP.png",
+      "webp_file": "053-069-GESTUREUP.webp",
       "strip_file": "053-069-GESTUREUP-strip.png",
       "sheet_file": "053-069-GESTUREUP-sheet.png",
       "image_indices": [
@@ -2519,7 +2519,7 @@
       "duration_summary": "100x6, 150, 100x4",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "070-080-IDLEFINGERTAP.png",
+      "webp_file": "070-080-IDLEFINGERTAP.webp",
       "strip_file": "070-080-IDLEFINGERTAP-strip.png",
       "sheet_file": "070-080-IDLEFINGERTAP-sheet.png",
       "image_indices": [
@@ -2925,7 +2925,7 @@
       "duration_summary": "100x4, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 10, 100x2, 300, 100x2, 300, 100x2, 300, 100x2",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "081-117-IDLESIDETOSIDE.png",
+      "webp_file": "081-117-IDLESIDETOSIDE.webp",
       "strip_file": "081-117-IDLESIDETOSIDE-strip.png",
       "sheet_file": "081-117-IDLESIDETOSIDE-sheet.png",
       "image_indices": [
@@ -4241,7 +4241,7 @@
       "duration_summary": "100x3, 900, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "118-124-IDLEEYEBROWRAISE.png",
+      "webp_file": "118-124-IDLEEYEBROWRAISE.webp",
       "strip_file": "118-124-IDLEEYEBROWRAISE-strip.png",
       "sheet_file": "118-124-IDLEEYEBROWRAISE-sheet.png",
       "image_indices": [
@@ -4507,7 +4507,7 @@
       "duration_summary": "100x11, 400, 100x5, 2400, 100x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "125-147-GETARTSY.png",
+      "webp_file": "125-147-GETARTSY.webp",
       "strip_file": "125-147-GETARTSY-strip.png",
       "sheet_file": "125-147-GETARTSY-sheet.png",
       "image_indices": [
@@ -5333,7 +5333,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "148-154-LOOKDOWNRIGHT.png",
+      "webp_file": "148-154-LOOKDOWNRIGHT.webp",
       "strip_file": "148-154-LOOKDOWNRIGHT-strip.png",
       "sheet_file": "148-154-LOOKDOWNRIGHT-sheet.png",
       "image_indices": [
@@ -5599,7 +5599,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "155-161-LOOKDOWN.png",
+      "webp_file": "155-161-LOOKDOWN.webp",
       "strip_file": "155-161-LOOKDOWN-strip.png",
       "sheet_file": "155-161-LOOKDOWN-sheet.png",
       "image_indices": [
@@ -5865,7 +5865,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "162-168-LOOKDOWNLEFT.png",
+      "webp_file": "162-168-LOOKDOWNLEFT.webp",
       "strip_file": "162-168-LOOKDOWNLEFT-strip.png",
       "sheet_file": "162-168-LOOKDOWNLEFT-sheet.png",
       "image_indices": [
@@ -6131,7 +6131,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "169-175-LOOKRIGHT.png",
+      "webp_file": "169-175-LOOKRIGHT.webp",
       "strip_file": "169-175-LOOKRIGHT-strip.png",
       "sheet_file": "169-175-LOOKRIGHT-sheet.png",
       "image_indices": [
@@ -6397,7 +6397,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "176-182-LOOKLEFT.png",
+      "webp_file": "176-182-LOOKLEFT.webp",
       "strip_file": "176-182-LOOKLEFT-strip.png",
       "sheet_file": "176-182-LOOKLEFT-sheet.png",
       "image_indices": [
@@ -6663,7 +6663,7 @@
       "duration_summary": "100x10, 500, 100x5, 500, 100x4, 400, 100x4, 500, 100x12",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "183-221-HEARING-1.png",
+      "webp_file": "183-221-HEARING-1.webp",
       "strip_file": "183-221-HEARING-1-strip.png",
       "sheet_file": "183-221-HEARING-1-sheet.png",
       "image_indices": [
@@ -8049,7 +8049,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "222-228-LOOKUPRIGHT.png",
+      "webp_file": "222-228-LOOKUPRIGHT.webp",
       "strip_file": "222-228-LOOKUPRIGHT-strip.png",
       "sheet_file": "222-228-LOOKUPRIGHT-sheet.png",
       "image_indices": [
@@ -8315,7 +8315,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "229-235-LOOKUP.png",
+      "webp_file": "229-235-LOOKUP.webp",
       "strip_file": "229-235-LOOKUP-strip.png",
       "sheet_file": "229-235-LOOKUP-sheet.png",
       "image_indices": [
@@ -8581,7 +8581,7 @@
       "duration_summary": "100x3, 1200, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "236-242-LOOKUPLEFT.png",
+      "webp_file": "236-242-LOOKUPLEFT.webp",
       "strip_file": "236-242-LOOKUPLEFT-strip.png",
       "sheet_file": "236-242-LOOKUPLEFT-sheet.png",
       "image_indices": [
@@ -8847,7 +8847,7 @@
       "duration_summary": "100x10, 150x5, 100x9",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "243-266-GETATTENTION.png",
+      "webp_file": "243-266-GETATTENTION.webp",
       "strip_file": "243-266-GETATTENTION-strip.png",
       "sheet_file": "243-266-GETATTENTION-sheet.png",
       "image_indices": [
@@ -9708,7 +9708,7 @@
       "duration_summary": "100x21, 1200, 100, 1300, 50x2, 100",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "267-293-WAVE.png",
+      "webp_file": "267-293-WAVE.webp",
       "strip_file": "267-293-WAVE-strip.png",
       "sheet_file": "267-293-WAVE-sheet.png",
       "image_indices": [
@@ -10674,7 +10674,7 @@
       "duration_summary": "100x2, 130x2, 100x4, 450, 100x4, 130x7, 100x2, 160, 100x4, 450, 100, 400, 100x12",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "294-335-SAVE.png",
+      "webp_file": "294-335-SAVE.webp",
       "strip_file": "294-335-SAVE-strip.png",
       "sheet_file": "294-335-SAVE-sheet.png",
       "image_indices": [
@@ -12165,7 +12165,7 @@
       "duration_summary": "100, 10x8, 100x3, 1200, 100x2, 1200, 100x6",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "336-357-CONGRATULATE.png",
+      "webp_file": "336-357-CONGRATULATE.webp",
       "strip_file": "336-357-CONGRATULATE-strip.png",
       "sheet_file": "336-357-CONGRATULATE-sheet.png",
       "image_indices": [
@@ -12956,7 +12956,7 @@
       "duration_summary": "100x38",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "358-395-PROCESSING.png",
+      "webp_file": "358-395-PROCESSING.webp",
       "strip_file": "358-395-PROCESSING-strip.png",
       "sheet_file": "358-395-PROCESSING-sheet.png",
       "image_indices": [
@@ -14307,7 +14307,7 @@
       "duration_summary": "100x2, 250, 100x11, 200x4, 100x2, 200, 100x17",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "396-433-GOODBYE.png",
+      "webp_file": "396-433-GOODBYE.webp",
       "strip_file": "396-433-GOODBYE-strip.png",
       "sheet_file": "396-433-GOODBYE-sheet.png",
       "image_indices": [
@@ -15632,7 +15632,7 @@
       "duration_summary": "100x11, 150, 100x10, 450, 200, 100x6, 600, 100x5, 600, 100x4, 600, 100x7, 600, 100x9",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "434-492-PRINT.png",
+      "webp_file": "434-492-PRINT.webp",
       "strip_file": "434-492-PRINT-strip.png",
       "sheet_file": "434-492-PRINT-sheet.png",
       "image_indices": [
@@ -17718,7 +17718,7 @@
       "duration_summary": "100x8, 200x3, 100x2, 140, 100x3, 200, 100x3, 200, 100x2, 200, 100x3, 200, 100x2, 200, 100x4, 200, 100x2, 200, 100x4, 200, 100x10",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "493-547-CHECKINGSOMETHING.png",
+      "webp_file": "493-547-CHECKINGSOMETHING.webp",
       "strip_file": "493-547-CHECKINGSOMETHING-strip.png",
       "sheet_file": "493-547-CHECKINGSOMETHING-sheet.png",
       "image_indices": [
@@ -19664,7 +19664,7 @@
       "duration_summary": "100x32, 900, 100x9",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "548-589-EMPTYTRASH.png",
+      "webp_file": "548-589-EMPTYTRASH.webp",
       "strip_file": "548-589-EMPTYTRASH-strip.png",
       "sheet_file": "548-589-EMPTYTRASH-sheet.png",
       "image_indices": [
@@ -21129,7 +21129,7 @@
       "duration_summary": "100x75",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "590-664-IDLEROPEPILE.png",
+      "webp_file": "590-664-IDLEROPEPILE.webp",
       "strip_file": "590-664-IDLEROPEPILE-strip.png",
       "sheet_file": "590-664-IDLEROPEPILE-sheet.png",
       "image_indices": [
@@ -23775,7 +23775,7 @@
       "duration_summary": "100x8, 400, 100x18, 200x11, 100x3, 1200, 100x6, 400, 100x7, 600, 300x3, 100x8, 200x7, 100x7, 300, 100x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "665-752-IDLESNOOZE.png",
+      "webp_file": "665-752-IDLESNOOZE.webp",
       "strip_file": "665-752-IDLESNOOZE-strip.png",
       "sheet_file": "665-752-IDLESNOOZE-sheet.png",
       "image_indices": [
@@ -26876,7 +26876,7 @@
       "duration_summary": "100x19",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "753-771-IDLEHEADSCRATCH.png",
+      "webp_file": "753-771-IDLEHEADSCRATCH.webp",
       "strip_file": "753-771-IDLEHEADSCRATCH-strip.png",
       "sheet_file": "753-771-IDLEHEADSCRATCH-sheet.png",
       "image_indices": [
@@ -27562,7 +27562,7 @@
       "duration_summary": "100x53, 600, 100x9",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "772-834-SENDMAIL.png",
+      "webp_file": "772-834-SENDMAIL.webp",
       "strip_file": "772-834-SENDMAIL-strip.png",
       "sheet_file": "772-834-SENDMAIL-sheet.png",
       "image_indices": [
@@ -29762,7 +29762,7 @@
       "duration_summary": "100x19, 800, 100x7, 1000, 100x4, 500, 100x28",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "835-895-SEARCHING.png",
+      "webp_file": "835-895-SEARCHING.webp",
       "strip_file": "835-895-SEARCHING-strip.png",
       "sheet_file": "835-895-SEARCHING-sheet.png",
       "image_indices": [
@@ -31918,7 +31918,7 @@
       "duration_summary": "100x45",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "896-940-THINKING.png",
+      "webp_file": "896-940-THINKING.webp",
       "strip_file": "896-940-THINKING-strip.png",
       "sheet_file": "896-940-THINKING-sheet.png",
       "image_indices": [
@@ -33514,7 +33514,7 @@
       "duration_summary": "100x16, 200x10, 100x2, 400, 100, 400, 100x3, 200x4, 100, 200x3, 100x19",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "941-1001-WRITING.png",
+      "webp_file": "941-1001-WRITING.webp",
       "strip_file": "941-1001-WRITING-strip.png",
       "sheet_file": "941-1001-WRITING-sheet.png",
       "image_indices": [
@@ -35670,7 +35670,7 @@
       "duration_summary": "100x3, 900, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1002-1008-EXPLAIN.png",
+      "webp_file": "1002-1008-EXPLAIN.webp",
       "strip_file": "1002-1008-EXPLAIN-strip.png",
       "sheet_file": "1002-1008-EXPLAIN-sheet.png",
       "image_indices": [
@@ -35936,7 +35936,7 @@
       "duration_summary": "100",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1009-1009-RESTPOSE.png",
+      "webp_file": "1009-1009-RESTPOSE.webp",
       "strip_file": "1009-1009-RESTPOSE-strip.png",
       "sheet_file": "1009-1009-RESTPOSE-sheet.png",
       "image_indices": [
@@ -35992,7 +35992,7 @@
       "duration_summary": "10x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1010-1014-SHOW.png",
+      "webp_file": "1010-1014-SHOW.webp",
       "strip_file": "1010-1014-SHOW-strip.png",
       "sheet_file": "1010-1014-SHOW-sheet.png",
       "image_indices": [
@@ -36162,7 +36162,7 @@
       "duration_summary": "10x5",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1015-1019-HIDE.png",
+      "webp_file": "1015-1019-HIDE.webp",
       "strip_file": "1015-1019-HIDE-strip.png",
       "sheet_file": "1015-1019-HIDE-sheet.png",
       "image_indices": [
@@ -36332,7 +36332,7 @@
       "duration_summary": "100x45",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1020-1064-GETTECHY.png",
+      "webp_file": "1020-1064-GETTECHY.webp",
       "strip_file": "1020-1064-GETTECHY-strip.png",
       "sheet_file": "1020-1064-GETTECHY-sheet.png",
       "image_indices": [
@@ -37928,7 +37928,7 @@
       "duration_summary": "100, 10x8, 100x3, 1200, 100x2, 1200, 100x6",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1065-1086-GETWIZARDY.png",
+      "webp_file": "1065-1086-GETWIZARDY.webp",
       "strip_file": "1065-1086-GETWIZARDY-strip.png",
       "sheet_file": "1065-1086-GETWIZARDY-sheet.png",
       "image_indices": [
@@ -38719,7 +38719,7 @@
       "duration_summary": "100x10, 500, 100x9",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1087-1106-ALERT.png",
+      "webp_file": "1087-1106-ALERT.webp",
       "strip_file": "1087-1106-ALERT-strip.png",
       "sheet_file": "1087-1106-ALERT-sheet.png",
       "image_indices": [
@@ -39440,7 +39440,7 @@
       "duration_summary": "100x45",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1107-1151-IDLEATOM.png",
+      "webp_file": "1107-1151-IDLEATOM.webp",
       "strip_file": "1107-1151-IDLEATOM-strip.png",
       "sheet_file": "1107-1151-IDLEATOM-sheet.png",
       "image_indices": [
@@ -41036,7 +41036,7 @@
       "duration_summary": "100x18, 300, 100, 450, 100x18",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1152-1190-GREETING.png",
+      "webp_file": "1152-1190-GREETING.webp",
       "strip_file": "1152-1190-GREETING-strip.png",
       "sheet_file": "1152-1190-GREETING-sheet.png",
       "image_indices": [
@@ -42396,7 +42396,7 @@
       "duration_summary": "100x4, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x2, 300, 100x4, 900, 100x3",
       "transition": 2,
       "return_animation": "",
-      "apng_file": "1191-1233-IDLE1-1.png",
+      "webp_file": "1191-1233-IDLE1-1.webp",
       "strip_file": "1191-1233-IDLE1-1-strip.png",
       "sheet_file": "1191-1233-IDLE1-1-sheet.png",
       "image_indices": [
