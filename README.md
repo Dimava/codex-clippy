@@ -69,10 +69,9 @@ ${CODEX_HOME:-$HOME/.codex}/pets/clippy/
 
 ## Source And Regeneration
 
-The source image is `clippy-spritesheet.png`. It uses a regular `22 x 41` grid
-of `124 x 93` image-table entries with a magenta background key. The animation
-names, frame order, repeated frames, and frame durations come from `CLIPPIT.ACS`
-extracted to `.out/source/CLIPPIT.ACS`.
+The source of truth is `CLIPPIT.ACS`, extracted to `.out/source/CLIPPIT.ACS`.
+The animation names, frame order, repeated frames, frame durations, palette, and
+image table entries are read from that ACS file.
 
 Regenerate with:
 

@@ -1,10 +1,5 @@
 {
-  "source_sheet": "clippy-spritesheet.png",
   "source_acs": ".out/source/CLIPPIT.ACS",
-  "source_size": [
-    2729,
-    3813
-  ],
   "background": "#ff00ff",
   "grid": {
     "columns": 22,

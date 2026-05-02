@@ -12,7 +12,6 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_SHEET = ROOT / "clippy-spritesheet.png"
 ACS_FILE = ROOT / ".out" / "source" / "CLIPPIT.ACS"
 ACS_IMAGE_DIR = ROOT / ".out" / "acs-images"
 OUT_DIR = ROOT / ".out" / "animations"
@@ -509,9 +508,7 @@ def main() -> None:
         global_frame = end + 1
 
     manifest = {
-        "source_sheet": SOURCE_SHEET.name,
         "source_acs": str(ACS_FILE.relative_to(ROOT)).replace("\\", "/"),
-        "source_size": [COLS * CELL_WIDTH + 1, ROWS * CELL_HEIGHT],
         "background": "#ff00ff",
         "grid": {
             "columns": COLS,
