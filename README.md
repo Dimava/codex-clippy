@@ -21,51 +21,51 @@ ${CODEX_HOME:-$HOME/.codex}/pets/clippy/
 
 ## Animations
 
-| Frames | Name | WebP | Sheet | Strip | Duration |
-| ---: | --- | --- | --- | --- | ---: |
-| 001-016 | GESTURELEFT | ![GESTURELEFT](assets/animations/webp/001-016-GESTURELEFT.webp) | [sheet](assets/animations/sheets/001-016-GESTURELEFT-sheet.png) | [strip](assets/animations/strips/001-016-GESTURELEFT-strip.png) | 3050 ms |
-| 017-035 | GESTUREDOWN | ![GESTUREDOWN](assets/animations/webp/017-035-GESTUREDOWN.webp) | [sheet](assets/animations/sheets/017-035-GESTUREDOWN-sheet.png) | [strip](assets/animations/strips/017-035-GESTUREDOWN-strip.png) | 2250 ms |
-| 036-052 | GESTURERIGHT | ![GESTURERIGHT](assets/animations/webp/036-052-GESTURERIGHT.webp) | [sheet](assets/animations/sheets/036-052-GESTURERIGHT-sheet.png) | [strip](assets/animations/strips/036-052-GESTURERIGHT-strip.png) | 3250 ms |
-| 053-069 | GESTUREUP | ![GESTUREUP](assets/animations/webp/053-069-GESTUREUP.webp) | [sheet](assets/animations/sheets/053-069-GESTUREUP-sheet.png) | [strip](assets/animations/strips/053-069-GESTUREUP-strip.png) | 2800 ms |
-| 070-080 | IDLEFINGERTAP | ![IDLEFINGERTAP](assets/animations/webp/070-080-IDLEFINGERTAP.webp) | [sheet](assets/animations/sheets/070-080-IDLEFINGERTAP-sheet.png) | [strip](assets/animations/strips/070-080-IDLEFINGERTAP-strip.png) | 1150 ms |
-| 081-117 | IDLESIDETOSIDE | ![IDLESIDETOSIDE](assets/animations/webp/081-117-IDLESIDETOSIDE.webp) | [sheet](assets/animations/sheets/081-117-IDLESIDETOSIDE-sheet.png) | [strip](assets/animations/strips/081-117-IDLESIDETOSIDE-strip.png) | 5610 ms |
-| 118-124 | IDLEEYEBROWRAISE | ![IDLEEYEBROWRAISE](assets/animations/webp/118-124-IDLEEYEBROWRAISE.webp) | [sheet](assets/animations/sheets/118-124-IDLEEYEBROWRAISE-sheet.png) | [strip](assets/animations/strips/118-124-IDLEEYEBROWRAISE-strip.png) | 1500 ms |
-| 125-147 | GETARTSY | ![GETARTSY](assets/animations/webp/125-147-GETARTSY.webp) | [sheet](assets/animations/sheets/125-147-GETARTSY-sheet.png) | [strip](assets/animations/strips/125-147-GETARTSY-strip.png) | 4900 ms |
-| 148-154 | LOOKDOWNRIGHT | ![LOOKDOWNRIGHT](assets/animations/webp/148-154-LOOKDOWNRIGHT.webp) | [sheet](assets/animations/sheets/148-154-LOOKDOWNRIGHT-sheet.png) | [strip](assets/animations/strips/148-154-LOOKDOWNRIGHT-strip.png) | 1800 ms |
-| 155-161 | LOOKDOWN | ![LOOKDOWN](assets/animations/webp/155-161-LOOKDOWN.webp) | [sheet](assets/animations/sheets/155-161-LOOKDOWN-sheet.png) | [strip](assets/animations/strips/155-161-LOOKDOWN-strip.png) | 1800 ms |
-| 162-168 | LOOKDOWNLEFT | ![LOOKDOWNLEFT](assets/animations/webp/162-168-LOOKDOWNLEFT.webp) | [sheet](assets/animations/sheets/162-168-LOOKDOWNLEFT-sheet.png) | [strip](assets/animations/strips/162-168-LOOKDOWNLEFT-strip.png) | 1800 ms |
-| 169-175 | LOOKRIGHT | ![LOOKRIGHT](assets/animations/webp/169-175-LOOKRIGHT.webp) | [sheet](assets/animations/sheets/169-175-LOOKRIGHT-sheet.png) | [strip](assets/animations/strips/169-175-LOOKRIGHT-strip.png) | 1800 ms |
-| 176-182 | LOOKLEFT | ![LOOKLEFT](assets/animations/webp/176-182-LOOKLEFT.webp) | [sheet](assets/animations/sheets/176-182-LOOKLEFT-sheet.png) | [strip](assets/animations/strips/176-182-LOOKLEFT-strip.png) | 1800 ms |
-| 183-221 | HEARING_1 | ![HEARING_1](assets/animations/webp/183-221-HEARING-1.webp) | [sheet](assets/animations/sheets/183-221-HEARING-1-sheet.png) | [strip](assets/animations/strips/183-221-HEARING-1-strip.png) | 5400 ms |
-| 222-228 | LOOKUPRIGHT | ![LOOKUPRIGHT](assets/animations/webp/222-228-LOOKUPRIGHT.webp) | [sheet](assets/animations/sheets/222-228-LOOKUPRIGHT-sheet.png) | [strip](assets/animations/strips/222-228-LOOKUPRIGHT-strip.png) | 1800 ms |
-| 229-235 | LOOKUP | ![LOOKUP](assets/animations/webp/229-235-LOOKUP.webp) | [sheet](assets/animations/sheets/229-235-LOOKUP-sheet.png) | [strip](assets/animations/strips/229-235-LOOKUP-strip.png) | 1800 ms |
-| 236-242 | LOOKUPLEFT | ![LOOKUPLEFT](assets/animations/webp/236-242-LOOKUPLEFT.webp) | [sheet](assets/animations/sheets/236-242-LOOKUPLEFT-sheet.png) | [strip](assets/animations/strips/236-242-LOOKUPLEFT-strip.png) | 1800 ms |
-| 243-266 | GETATTENTION | ![GETATTENTION](assets/animations/webp/243-266-GETATTENTION.webp) | [sheet](assets/animations/sheets/243-266-GETATTENTION-sheet.png) | [strip](assets/animations/strips/243-266-GETATTENTION-strip.png) | 2650 ms |
-| 267-293 | WAVE | ![WAVE](assets/animations/webp/267-293-WAVE.webp) | [sheet](assets/animations/sheets/267-293-WAVE-sheet.png) | [strip](assets/animations/strips/267-293-WAVE-strip.png) | 4900 ms |
-| 294-335 | SAVE | ![SAVE](assets/animations/webp/294-335-SAVE.webp) | [sheet](assets/animations/sheets/294-335-SAVE-sheet.png) | [strip](assets/animations/strips/294-335-SAVE-strip.png) | 5530 ms |
-| 336-357 | CONGRATULATE | ![CONGRATULATE](assets/animations/webp/336-357-CONGRATULATE.webp) | [sheet](assets/animations/sheets/336-357-CONGRATULATE-sheet.png) | [strip](assets/animations/strips/336-357-CONGRATULATE-strip.png) | 3680 ms |
-| 358-395 | PROCESSING | ![PROCESSING](assets/animations/webp/358-395-PROCESSING.webp) | [sheet](assets/animations/sheets/358-395-PROCESSING-sheet.png) | [strip](assets/animations/strips/358-395-PROCESSING-strip.png) | 3800 ms |
-| 396-433 | GOODBYE | ![GOODBYE](assets/animations/webp/396-433-GOODBYE.webp) | [sheet](assets/animations/sheets/396-433-GOODBYE-sheet.png) | [strip](assets/animations/strips/396-433-GOODBYE-strip.png) | 4450 ms |
-| 434-492 | PRINT | ![PRINT](assets/animations/webp/434-492-PRINT.webp) | [sheet](assets/animations/sheets/434-492-PRINT-sheet.png) | [strip](assets/animations/strips/434-492-PRINT-strip.png) | 8400 ms |
-| 493-547 | CHECKINGSOMETHING | ![CHECKINGSOMETHING](assets/animations/webp/493-547-CHECKINGSOMETHING.webp) | [sheet](assets/animations/sheets/493-547-CHECKINGSOMETHING-sheet.png) | [strip](assets/animations/strips/493-547-CHECKINGSOMETHING-strip.png) | 6640 ms |
-| 548-589 | EMPTYTRASH | ![EMPTYTRASH](assets/animations/webp/548-589-EMPTYTRASH.webp) | [sheet](assets/animations/sheets/548-589-EMPTYTRASH-sheet.png) | [strip](assets/animations/strips/548-589-EMPTYTRASH-strip.png) | 5000 ms |
-| 590-664 | IDLEROPEPILE | ![IDLEROPEPILE](assets/animations/webp/590-664-IDLEROPEPILE.webp) | [sheet](assets/animations/sheets/590-664-IDLEROPEPILE-sheet.png) | [strip](assets/animations/strips/590-664-IDLEROPEPILE-strip.png) | 7500 ms |
-| 665-752 | IDLESNOOZE | ![IDLESNOOZE](assets/animations/webp/665-752-IDLESNOOZE.webp) | [sheet](assets/animations/sheets/665-752-IDLESNOOZE-sheet.png) | [strip](assets/animations/strips/665-752-IDLESNOOZE-strip.png) | 13600 ms |
-| 753-771 | IDLEHEADSCRATCH | ![IDLEHEADSCRATCH](assets/animations/webp/753-771-IDLEHEADSCRATCH.webp) | [sheet](assets/animations/sheets/753-771-IDLEHEADSCRATCH-sheet.png) | [strip](assets/animations/strips/753-771-IDLEHEADSCRATCH-strip.png) | 1900 ms |
-| 772-834 | SENDMAIL | ![SENDMAIL](assets/animations/webp/772-834-SENDMAIL.webp) | [sheet](assets/animations/sheets/772-834-SENDMAIL-sheet.png) | [strip](assets/animations/strips/772-834-SENDMAIL-strip.png) | 6800 ms |
-| 835-895 | SEARCHING | ![SEARCHING](assets/animations/webp/835-895-SEARCHING.webp) | [sheet](assets/animations/sheets/835-895-SEARCHING-sheet.png) | [strip](assets/animations/strips/835-895-SEARCHING-strip.png) | 8100 ms |
-| 896-940 | THINKING | ![THINKING](assets/animations/webp/896-940-THINKING.webp) | [sheet](assets/animations/sheets/896-940-THINKING-sheet.png) | [strip](assets/animations/strips/896-940-THINKING-strip.png) | 4500 ms |
-| 941-1001 | WRITING | ![WRITING](assets/animations/webp/941-1001-WRITING.webp) | [sheet](assets/animations/sheets/941-1001-WRITING-sheet.png) | [strip](assets/animations/strips/941-1001-WRITING-strip.png) | 8400 ms |
-| 1002-1008 | EXPLAIN | ![EXPLAIN](assets/animations/webp/1002-1008-EXPLAIN.webp) | [sheet](assets/animations/sheets/1002-1008-EXPLAIN-sheet.png) | [strip](assets/animations/strips/1002-1008-EXPLAIN-strip.png) | 1500 ms |
-| 1009-1009 | RESTPOSE | ![RESTPOSE](assets/animations/webp/1009-1009-RESTPOSE.webp) | [sheet](assets/animations/sheets/1009-1009-RESTPOSE-sheet.png) | [strip](assets/animations/strips/1009-1009-RESTPOSE-strip.png) | 100 ms |
-| 1010-1014 | SHOW | ![SHOW](assets/animations/webp/1010-1014-SHOW.webp) | [sheet](assets/animations/sheets/1010-1014-SHOW-sheet.png) | [strip](assets/animations/strips/1010-1014-SHOW-strip.png) | 50 ms |
-| 1015-1019 | HIDE | ![HIDE](assets/animations/webp/1015-1019-HIDE.webp) | [sheet](assets/animations/sheets/1015-1019-HIDE-sheet.png) | [strip](assets/animations/strips/1015-1019-HIDE-strip.png) | 50 ms |
-| 1020-1064 | GETTECHY | ![GETTECHY](assets/animations/webp/1020-1064-GETTECHY.webp) | [sheet](assets/animations/sheets/1020-1064-GETTECHY-sheet.png) | [strip](assets/animations/strips/1020-1064-GETTECHY-strip.png) | 4500 ms |
-| 1065-1086 | GETWIZARDY | ![GETWIZARDY](assets/animations/webp/1065-1086-GETWIZARDY.webp) | [sheet](assets/animations/sheets/1065-1086-GETWIZARDY-sheet.png) | [strip](assets/animations/strips/1065-1086-GETWIZARDY-strip.png) | 3680 ms |
-| 1087-1106 | ALERT | ![ALERT](assets/animations/webp/1087-1106-ALERT.webp) | [sheet](assets/animations/sheets/1087-1106-ALERT-sheet.png) | [strip](assets/animations/strips/1087-1106-ALERT-strip.png) | 2400 ms |
-| 1107-1151 | IDLEATOM | ![IDLEATOM](assets/animations/webp/1107-1151-IDLEATOM.webp) | [sheet](assets/animations/sheets/1107-1151-IDLEATOM-sheet.png) | [strip](assets/animations/strips/1107-1151-IDLEATOM-strip.png) | 4500 ms |
-| 1152-1190 | GREETING | ![GREETING](assets/animations/webp/1152-1190-GREETING.webp) | [sheet](assets/animations/sheets/1152-1190-GREETING-sheet.png) | [strip](assets/animations/strips/1152-1190-GREETING-strip.png) | 4450 ms |
-| 1191-1233 | IDLE1_1 | ![IDLE1_1](assets/animations/webp/1191-1233-IDLE1-1.webp) | [sheet](assets/animations/sheets/1191-1233-IDLE1-1-sheet.png) | [strip](assets/animations/strips/1191-1233-IDLE1-1-strip.png) | 7300 ms |
+| # | Name | WebP | Sheet | Strip | Frames | Duration |
+| ---: | --- | --- | --- | --- | ---: | ---: |
+| 01 | GESTURELEFT | ![GESTURELEFT](assets/animations/webp/01-GESTURELEFT.webp) | [sheet](assets/animations/sheets/01-GESTURELEFT-sheet.png) | [strip](assets/animations/strips/01-GESTURELEFT-strip.png) | 16 | 3050 ms |
+| 02 | GESTUREDOWN | ![GESTUREDOWN](assets/animations/webp/02-GESTUREDOWN.webp) | [sheet](assets/animations/sheets/02-GESTUREDOWN-sheet.png) | [strip](assets/animations/strips/02-GESTUREDOWN-strip.png) | 19 | 2250 ms |
+| 03 | GESTURERIGHT | ![GESTURERIGHT](assets/animations/webp/03-GESTURERIGHT.webp) | [sheet](assets/animations/sheets/03-GESTURERIGHT-sheet.png) | [strip](assets/animations/strips/03-GESTURERIGHT-strip.png) | 17 | 3250 ms |
+| 04 | GESTUREUP | ![GESTUREUP](assets/animations/webp/04-GESTUREUP.webp) | [sheet](assets/animations/sheets/04-GESTUREUP-sheet.png) | [strip](assets/animations/strips/04-GESTUREUP-strip.png) | 17 | 2800 ms |
+| 05 | IDLEFINGERTAP | ![IDLEFINGERTAP](assets/animations/webp/05-IDLEFINGERTAP.webp) | [sheet](assets/animations/sheets/05-IDLEFINGERTAP-sheet.png) | [strip](assets/animations/strips/05-IDLEFINGERTAP-strip.png) | 11 | 1150 ms |
+| 06 | IDLESIDETOSIDE | ![IDLESIDETOSIDE](assets/animations/webp/06-IDLESIDETOSIDE.webp) | [sheet](assets/animations/sheets/06-IDLESIDETOSIDE-sheet.png) | [strip](assets/animations/strips/06-IDLESIDETOSIDE-strip.png) | 37 | 5610 ms |
+| 07 | IDLEEYEBROWRAISE | ![IDLEEYEBROWRAISE](assets/animations/webp/07-IDLEEYEBROWRAISE.webp) | [sheet](assets/animations/sheets/07-IDLEEYEBROWRAISE-sheet.png) | [strip](assets/animations/strips/07-IDLEEYEBROWRAISE-strip.png) | 7 | 1500 ms |
+| 08 | GETARTSY | ![GETARTSY](assets/animations/webp/08-GETARTSY.webp) | [sheet](assets/animations/sheets/08-GETARTSY-sheet.png) | [strip](assets/animations/strips/08-GETARTSY-strip.png) | 23 | 4900 ms |
+| 09 | LOOKDOWNRIGHT | ![LOOKDOWNRIGHT](assets/animations/webp/09-LOOKDOWNRIGHT.webp) | [sheet](assets/animations/sheets/09-LOOKDOWNRIGHT-sheet.png) | [strip](assets/animations/strips/09-LOOKDOWNRIGHT-strip.png) | 7 | 1800 ms |
+| 10 | LOOKDOWN | ![LOOKDOWN](assets/animations/webp/10-LOOKDOWN.webp) | [sheet](assets/animations/sheets/10-LOOKDOWN-sheet.png) | [strip](assets/animations/strips/10-LOOKDOWN-strip.png) | 7 | 1800 ms |
+| 11 | LOOKDOWNLEFT | ![LOOKDOWNLEFT](assets/animations/webp/11-LOOKDOWNLEFT.webp) | [sheet](assets/animations/sheets/11-LOOKDOWNLEFT-sheet.png) | [strip](assets/animations/strips/11-LOOKDOWNLEFT-strip.png) | 7 | 1800 ms |
+| 12 | LOOKRIGHT | ![LOOKRIGHT](assets/animations/webp/12-LOOKRIGHT.webp) | [sheet](assets/animations/sheets/12-LOOKRIGHT-sheet.png) | [strip](assets/animations/strips/12-LOOKRIGHT-strip.png) | 7 | 1800 ms |
+| 13 | LOOKLEFT | ![LOOKLEFT](assets/animations/webp/13-LOOKLEFT.webp) | [sheet](assets/animations/sheets/13-LOOKLEFT-sheet.png) | [strip](assets/animations/strips/13-LOOKLEFT-strip.png) | 7 | 1800 ms |
+| 14 | HEARING_1 | ![HEARING_1](assets/animations/webp/14-HEARING-1.webp) | [sheet](assets/animations/sheets/14-HEARING-1-sheet.png) | [strip](assets/animations/strips/14-HEARING-1-strip.png) | 39 | 5400 ms |
+| 15 | LOOKUPRIGHT | ![LOOKUPRIGHT](assets/animations/webp/15-LOOKUPRIGHT.webp) | [sheet](assets/animations/sheets/15-LOOKUPRIGHT-sheet.png) | [strip](assets/animations/strips/15-LOOKUPRIGHT-strip.png) | 7 | 1800 ms |
+| 16 | LOOKUP | ![LOOKUP](assets/animations/webp/16-LOOKUP.webp) | [sheet](assets/animations/sheets/16-LOOKUP-sheet.png) | [strip](assets/animations/strips/16-LOOKUP-strip.png) | 7 | 1800 ms |
+| 17 | LOOKUPLEFT | ![LOOKUPLEFT](assets/animations/webp/17-LOOKUPLEFT.webp) | [sheet](assets/animations/sheets/17-LOOKUPLEFT-sheet.png) | [strip](assets/animations/strips/17-LOOKUPLEFT-strip.png) | 7 | 1800 ms |
+| 18 | GETATTENTION | ![GETATTENTION](assets/animations/webp/18-GETATTENTION.webp) | [sheet](assets/animations/sheets/18-GETATTENTION-sheet.png) | [strip](assets/animations/strips/18-GETATTENTION-strip.png) | 24 | 2650 ms |
+| 19 | WAVE | ![WAVE](assets/animations/webp/19-WAVE.webp) | [sheet](assets/animations/sheets/19-WAVE-sheet.png) | [strip](assets/animations/strips/19-WAVE-strip.png) | 27 | 4900 ms |
+| 20 | SAVE | ![SAVE](assets/animations/webp/20-SAVE.webp) | [sheet](assets/animations/sheets/20-SAVE-sheet.png) | [strip](assets/animations/strips/20-SAVE-strip.png) | 42 | 5530 ms |
+| 21 | CONGRATULATE | ![CONGRATULATE](assets/animations/webp/21-CONGRATULATE.webp) | [sheet](assets/animations/sheets/21-CONGRATULATE-sheet.png) | [strip](assets/animations/strips/21-CONGRATULATE-strip.png) | 22 | 3680 ms |
+| 22 | PROCESSING | ![PROCESSING](assets/animations/webp/22-PROCESSING.webp) | [sheet](assets/animations/sheets/22-PROCESSING-sheet.png) | [strip](assets/animations/strips/22-PROCESSING-strip.png) | 38 | 3800 ms |
+| 23 | GOODBYE | ![GOODBYE](assets/animations/webp/23-GOODBYE.webp) | [sheet](assets/animations/sheets/23-GOODBYE-sheet.png) | [strip](assets/animations/strips/23-GOODBYE-strip.png) | 38 | 4450 ms |
+| 24 | PRINT | ![PRINT](assets/animations/webp/24-PRINT.webp) | [sheet](assets/animations/sheets/24-PRINT-sheet.png) | [strip](assets/animations/strips/24-PRINT-strip.png) | 59 | 8400 ms |
+| 25 | CHECKINGSOMETHING | ![CHECKINGSOMETHING](assets/animations/webp/25-CHECKINGSOMETHING.webp) | [sheet](assets/animations/sheets/25-CHECKINGSOMETHING-sheet.png) | [strip](assets/animations/strips/25-CHECKINGSOMETHING-strip.png) | 55 | 6640 ms |
+| 26 | EMPTYTRASH | ![EMPTYTRASH](assets/animations/webp/26-EMPTYTRASH.webp) | [sheet](assets/animations/sheets/26-EMPTYTRASH-sheet.png) | [strip](assets/animations/strips/26-EMPTYTRASH-strip.png) | 42 | 5000 ms |
+| 27 | IDLEROPEPILE | ![IDLEROPEPILE](assets/animations/webp/27-IDLEROPEPILE.webp) | [sheet](assets/animations/sheets/27-IDLEROPEPILE-sheet.png) | [strip](assets/animations/strips/27-IDLEROPEPILE-strip.png) | 75 | 7500 ms |
+| 28 | IDLESNOOZE | ![IDLESNOOZE](assets/animations/webp/28-IDLESNOOZE.webp) | [sheet](assets/animations/sheets/28-IDLESNOOZE-sheet.png) | [strip](assets/animations/strips/28-IDLESNOOZE-strip.png) | 88 | 13600 ms |
+| 29 | IDLEHEADSCRATCH | ![IDLEHEADSCRATCH](assets/animations/webp/29-IDLEHEADSCRATCH.webp) | [sheet](assets/animations/sheets/29-IDLEHEADSCRATCH-sheet.png) | [strip](assets/animations/strips/29-IDLEHEADSCRATCH-strip.png) | 19 | 1900 ms |
+| 30 | SENDMAIL | ![SENDMAIL](assets/animations/webp/30-SENDMAIL.webp) | [sheet](assets/animations/sheets/30-SENDMAIL-sheet.png) | [strip](assets/animations/strips/30-SENDMAIL-strip.png) | 63 | 6800 ms |
+| 31 | SEARCHING | ![SEARCHING](assets/animations/webp/31-SEARCHING.webp) | [sheet](assets/animations/sheets/31-SEARCHING-sheet.png) | [strip](assets/animations/strips/31-SEARCHING-strip.png) | 61 | 8100 ms |
+| 32 | THINKING | ![THINKING](assets/animations/webp/32-THINKING.webp) | [sheet](assets/animations/sheets/32-THINKING-sheet.png) | [strip](assets/animations/strips/32-THINKING-strip.png) | 45 | 4500 ms |
+| 33 | WRITING | ![WRITING](assets/animations/webp/33-WRITING.webp) | [sheet](assets/animations/sheets/33-WRITING-sheet.png) | [strip](assets/animations/strips/33-WRITING-strip.png) | 61 | 8400 ms |
+| 34 | EXPLAIN | ![EXPLAIN](assets/animations/webp/34-EXPLAIN.webp) | [sheet](assets/animations/sheets/34-EXPLAIN-sheet.png) | [strip](assets/animations/strips/34-EXPLAIN-strip.png) | 7 | 1500 ms |
+| 35 | RESTPOSE | ![RESTPOSE](assets/animations/webp/35-RESTPOSE.webp) | [sheet](assets/animations/sheets/35-RESTPOSE-sheet.png) | [strip](assets/animations/strips/35-RESTPOSE-strip.png) | 1 | 100 ms |
+| 36 | SHOW | ![SHOW](assets/animations/webp/36-SHOW.webp) | [sheet](assets/animations/sheets/36-SHOW-sheet.png) | [strip](assets/animations/strips/36-SHOW-strip.png) | 5 | 50 ms |
+| 37 | HIDE | ![HIDE](assets/animations/webp/37-HIDE.webp) | [sheet](assets/animations/sheets/37-HIDE-sheet.png) | [strip](assets/animations/strips/37-HIDE-strip.png) | 5 | 50 ms |
+| 38 | GETTECHY | ![GETTECHY](assets/animations/webp/38-GETTECHY.webp) | [sheet](assets/animations/sheets/38-GETTECHY-sheet.png) | [strip](assets/animations/strips/38-GETTECHY-strip.png) | 45 | 4500 ms |
+| 39 | GETWIZARDY | ![GETWIZARDY](assets/animations/webp/39-GETWIZARDY.webp) | [sheet](assets/animations/sheets/39-GETWIZARDY-sheet.png) | [strip](assets/animations/strips/39-GETWIZARDY-strip.png) | 22 | 3680 ms |
+| 40 | ALERT | ![ALERT](assets/animations/webp/40-ALERT.webp) | [sheet](assets/animations/sheets/40-ALERT-sheet.png) | [strip](assets/animations/strips/40-ALERT-strip.png) | 20 | 2400 ms |
+| 41 | IDLEATOM | ![IDLEATOM](assets/animations/webp/41-IDLEATOM.webp) | [sheet](assets/animations/sheets/41-IDLEATOM-sheet.png) | [strip](assets/animations/strips/41-IDLEATOM-strip.png) | 45 | 4500 ms |
+| 42 | GREETING | ![GREETING](assets/animations/webp/42-GREETING.webp) | [sheet](assets/animations/sheets/42-GREETING-sheet.png) | [strip](assets/animations/strips/42-GREETING-strip.png) | 39 | 4450 ms |
+| 43 | IDLE1_1 | ![IDLE1_1](assets/animations/webp/43-IDLE1-1.webp) | [sheet](assets/animations/sheets/43-IDLE1-1-sheet.png) | [strip](assets/animations/strips/43-IDLE1-1-strip.png) | 43 | 7300 ms |
 
 ## Source And Regeneration
 

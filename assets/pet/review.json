@@ -1,7 +1,7 @@
 {
-  "atlas": ".out/pet/final/spritesheet.png",
-  "spritesheet_webp": ".out/pet/final/spritesheet.webp",
-  "contact_sheet": ".out/pet/qa/contact-sheet.png",
+  "atlas": "assets/pet/spritesheet.png",
+  "spritesheet_webp": "assets/pet/spritesheet.webp",
+  "contact_sheet": "assets/pet/contact-sheet.png",
   "pet_dir": "C:\\Users\\Dimava\\.codex\\pets\\clippy",
   "rows": [
     {

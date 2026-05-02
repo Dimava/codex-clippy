@@ -123,9 +123,9 @@ function escapeHtml(s: string): string {
   return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 }
 
-function filenameStem(start: number, end: number, name: string): string {
+function filenameStem(index: number, name: string): string {
   const slug = name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return `${String(start).padStart(3, "0")}-${String(end).padStart(3, "0")}-${slug}`;
+  return `${String(index).padStart(2, "0")}-${slug}`;
 }
 
 function durationSummary(durationsMs: number[]): string {
@@ -173,8 +173,8 @@ fs.mkdirSync(sheetDir, { recursive: true });
 fs.mkdirSync(previewDir, { recursive: true });
 
 type Record = {
+  index: number;
   name: string; stem: string;
-  start_frame: number; end_frame: number;
   frame_count: number; duration_ms: number; duration_summary: string;
   transition: number; return_animation: string;
   webp_file: string; strip_file: string; sheet_file: string;
@@ -184,11 +184,10 @@ type Record = {
 };
 
 const records: Record[] = [];
-let globalFrame = 1;
-for (const animation of animations) {
-  const start = globalFrame;
-  const end = start + animation.frames.length - 1;
-  const stem = filenameStem(start, end, animation.name);
+for (let animIndex = 0; animIndex < animations.length; animIndex++) {
+  const animation = animations[animIndex];
+  const ordinal = animIndex + 1;
+  const stem = filenameStem(ordinal, animation.name);
   const cells = await Promise.all(animation.frames.map((f) => loadCellBuffer(f.imageIndex)));
   const durationsMs = animation.frames.map((f) => Math.max(10, f.durationCs * 10));
 
@@ -214,24 +213,17 @@ for (const animation of animations) {
   const sheetRows = Math.ceil(cells.length / SHEET_COLS);
   const sheetW = SHEET_COLS * CELL_W;
   const sheetH = sheetRows * CELL_H;
-  const labels = cells.map((_, i) => {
-    const col = i % SHEET_COLS;
-    const row = Math.floor(i / SHEET_COLS);
-    return `<text x="${col * CELL_W + 2}" y="${row * CELL_H + 12}" font-family="monospace" font-size="11" fill="black">${i + 1}</text>`;
-  });
-  const labelsSvg = `<svg width="${sheetW}" height="${sheetH}" xmlns="http://www.w3.org/2000/svg">${labels.join("")}</svg>`;
   const checker = await sharp(checkerboard(sheetW, sheetH), {
     raw: { width: sheetW, height: sheetH, channels: 4 },
   }).png().toBuffer();
   await sharp(checker)
-    .composite([
-      ...cells.map((input, i) => ({
+    .composite(
+      cells.map((input, i) => ({
         input,
         top: Math.floor(i / SHEET_COLS) * CELL_H,
         left: (i % SHEET_COLS) * CELL_W,
       })),
-      { input: Buffer.from(labelsSvg), top: 0, left: 0 },
-    ])
+    )
     .png()
     .toFile(sheetPath);
 
@@ -243,10 +235,9 @@ for (const animation of animations) {
     image: f.imageIndex >= 0 ? imageMetadata[f.imageIndex] : null,
   }));
   const record: Record = {
+    index: ordinal,
     name: animation.name,
     stem,
-    start_frame: start,
-    end_frame: end,
     frame_count: cells.length,
     duration_ms: durationsMs.reduce((a, b) => a + b, 0),
     duration_summary: durationSummary(durationsMs),
@@ -266,7 +257,6 @@ for (const animation of animations) {
     }, null, 2),
   };
   records.push(record);
-  globalFrame = end + 1;
   console.log(`  ${stem}  ${cells.length} frames`);
 }
 
@@ -282,12 +272,12 @@ const manifest = {
 await Bun.write(`${outDir}/manifest.json`, JSON.stringify(manifest, null, 2) + "\n");
 
 const nav = records
-  .map((r) => `      <a href="#${r.stem}">${String(r.start_frame).padStart(3, "0")}-${String(r.end_frame).padStart(3, "0")}</a>`)
+  .map((r) => `      <a href="#${r.stem}">${String(r.index).padStart(2, "0")} ${escapeHtml(r.name)}</a>`)
   .join("\n");
 const clips = records
   .map((r) =>
     `      <article class="clip" id="${r.stem}">` +
-    `<header><a href="#${r.stem}">${String(r.start_frame).padStart(3, "0")}-${String(r.end_frame).padStart(3, "0")}</a>` +
+    `<header><a href="#${r.stem}">${String(r.index).padStart(2, "0")}</a>` +
     `<strong>${escapeHtml(r.name)}</strong><span>${r.frame_count} frames, ${r.duration_ms} ms</span></header>` +
     `<div class="durations">durations: ${escapeHtml(r.duration_summary)}</div>` +
     `<details><summary>raw ACS JSON</summary><pre>${escapeHtml(r.raw_json)}</pre></details>` +
