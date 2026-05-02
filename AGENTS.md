@@ -1,0 +1,67 @@
+# AGENTS.md
+
+Repo notes for AI coding agents (Codex, Claude, others).
+
+## What this repo is
+
+Microsoft Clippit/Clippy ACS extracted into:
+
+- 43 animated WebPs (one per ACS animation), in `assets/animations/webp/`
+- A Codex-compatible pet package in `assets/pet/` (matches the `/hatch` skill spec: 1536x1872 transparent WebP atlas with 192x208 cells, 8 cols x 9 rows, plus `pet.json`)
+
+The Codex pet is published in releases as `clippy-pet.zip`. To install:
+
+```powershell
+# unpack pet.json + spritesheet.webp into:
+mkdir -p $HOME/.codex/pets/clippy
+# ...drop both files there
+```
+
+Then `/pets clippy` in Codex.
+
+## Layout
+
+```
+third-party/                 source files (NOT licensed for redistribution)
+  clippitMS/CLIPPIT.ACS      Microsoft Agent character file (the source of truth)
+  clippitMS/CLIPPIT.ACG
+  clippitMS/readme.txt
+  decompress.wasm            ACS image decompressor from computernewb/MSAgent-Chat
+assets/
+  animations/                derived: per-animation webp + sheets + strips + manifest.json
+  pet/                       derived: 8x9 atlas + pet.json + contact-sheet + review.json
+scripts/                     all Bun TypeScript, use sharp for image work
+  extract-acs-images.ts      ACS -> .out/acs-images/*.png + images.json
+  split-clippy-animations.ts orchestrator: runs extract, then writes assets/animations/*
+  build-clippy-pet.ts        writes assets/pet/* and installs to ~/.codex/pets/clippy/
+  update-readme-gallery.ts   regenerates the README animation table from the manifest
+.out/                        gitignored scratch/build dir
+```
+
+The animation manifest schema: each entry has `index` (1-based ACS animation ordinal), `name`, `frame_count`, `webp_file`, `sheet_file`, `strip_file`, durations, and per-frame `image_index` pointing into the ACS image table.
+
+## Regeneration
+
+```powershell
+bun scripts/split-clippy-animations.ts   # invokes extract-acs-images.ts internally
+bun scripts/build-clippy-pet.ts          # also installs into ~/.codex/pets/clippy/
+bun scripts/update-readme-gallery.ts
+```
+
+Build is reproducible: re-running produces byte-identical outputs (modulo paths in `assets/pet/review.json`). Multiple ACS animations share the same underlying frame data, so some webp files are byte-identical by design (e.g. CONGRATULATE/GETWIZARDY).
+
+## Conventions
+
+- No Python. All scripts are Bun TypeScript (`#!/usr/bin/env bun`, top-level await, sharp for image work, raw RGBA buffers + sharp.composite for layout, `sharp([..pngBuffers], { join: { animated: true } })` for animated WebP).
+- Filename convention: animation files are `NN-NAME.{webp,png}` where `NN` is the 1-based ACS animation ordinal. Do not introduce filenames based on cumulative "global frame" counters - that mapping is meaningless.
+- Sheets do not include per-cell labels. Frame numbers within an animation are not meaningful identifiers; the only stable identifier per frame is the `image_index` in `manifest.json`.
+
+## License caveats
+
+`LICENSE.md` ("The Piracy License") grants permissive rights to original work only. The contents of `third-party/` and the derivative `assets/` are explicitly NOT licensed for redistribution by this repo. Treat any agent task that promotes wider distribution of those artifacts (e.g. mirroring to other repos, publishing to package registries) as out of scope unless the user has explicitly authorized it for that target.
+
+## /hatch skill compatibility
+
+`assets/pet/spritesheet.webp` and `assets/pet/pet.json` together form a Codex pet that satisfies the `hatch-pet` skill's acceptance criteria: 1536x1872 transparent atlas, 192x208 cells, the 9 standard rows (`idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, `review`). The atlas is built from sampled frames of specific ACS animations (see `ROW_SPECS` in `scripts/build-clippy-pet.ts`).
+
+This pet is built by extraction + sampling, not by `$imagegen`. That bypasses the normal `/hatch` flow but produces a compatible artifact; do not run `/hatch` over this repo.
