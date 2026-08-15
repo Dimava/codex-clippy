@@ -8,6 +8,7 @@ const root = `${import.meta.dir}/..`;
 const animationsManifest = `${root}/assets/animations/manifest.json`;
 const acsImageDir = `${root}/.out/acs-images`;
 const assetsPet = `${root}/assets/pet`;
+const v2LookDirections = `${assetsPet}/v2-look-directions.png`;
 const reviewDir = `${root}/.out/pet`;
 const petDir = path.resolve(
   (process.env.CODEX_HOME ?? path.join(os.homedir(), ".codex")),
@@ -17,9 +18,12 @@ const petDir = path.resolve(
 const CELL_W = 192;
 const CELL_H = 208;
 const COLUMNS = 8;
-const ROWS = 9;
+const STANDARD_ROWS = 9;
+const LOOK_DIRECTION_ROWS = 2;
+const ROWS = STANDARD_ROWS + LOOK_DIRECTION_ROWS;
 const ATLAS_W = CELL_W * COLUMNS;
 const ATLAS_H = CELL_H * ROWS;
+const LOOK_DIRECTIONS = Array.from({ length: 16 }, (_, index) => index * 22.5);
 
 type RowSpec = [state: string, row: number, frameCount: number, animationName: string];
 const ROW_SPECS: RowSpec[] = [
@@ -42,6 +46,9 @@ type Animation = {
 
 if (!fs.existsSync(animationsManifest)) {
   throw new Error("Run scripts/split-clippy-animations.ts before building the pet.");
+}
+if (!fs.existsSync(v2LookDirections)) {
+  throw new Error(`Missing Codex v2 look-direction source: ${v2LookDirections}`);
 }
 
 const manifest = JSON.parse(fs.readFileSync(animationsManifest, "utf-8")) as { animations: Animation[] };
@@ -104,6 +111,8 @@ fs.mkdirSync(petDir, { recursive: true });
 
 const atlasComposites: sharp.OverlayOptions[] = [];
 const rowsOut: Array<{ state: string; row: number; frames: object[] }> = [];
+let extendedNeutralCell: Buffer | undefined;
+let extendedNeutralSource: { sourceFrame: number; imageIndex: number } | undefined;
 
 for (const [state, row, frameCount, animationName] of ROW_SPECS) {
   const animation = animationsByName.get(animationName);
@@ -114,13 +123,20 @@ for (const [state, row, frameCount, animationName] of ROW_SPECS) {
   const rowFrames = [];
   for (let column = 0; column < selected.length; column++) {
     const sourceFrame = selected[column];
-    const imageIndex = animation.frames[sourceFrame].image_index;
+    if (sourceFrame === undefined) throw new Error(`missing sampled frame ${column} for ${animationName}`);
+    const source = animation.frames[sourceFrame];
+    if (!source) throw new Error(`missing source frame ${sourceFrame} for ${animationName}`);
+    const imageIndex = source.image_index;
     const cell = imageIndex >= 0
       ? await fitToCell(`${acsImageDir}/${String(imageIndex).padStart(3, "0")}.png`)
       : await emptyCell();
     const cellPath = `${stateDir}/${String(column).padStart(2, "0")}.png`;
     await Bun.write(cellPath, cell);
     atlasComposites.push({ input: cell, top: row * CELL_H, left: column * CELL_W });
+    if (state === "idle" && column === 0) {
+      extendedNeutralCell = cell;
+      extendedNeutralSource = { sourceFrame, imageIndex };
+    }
     rowFrames.push({
       column,
       source_animation: animationName,
@@ -130,6 +146,70 @@ for (const [state, row, frameCount, animationName] of ROW_SPECS) {
     });
   }
   rowsOut.push({ state, row, frames: rowFrames });
+}
+
+if (!extendedNeutralCell || !extendedNeutralSource) {
+  throw new Error("Could not derive the Codex v2 neutral frame from idle column 0");
+}
+const neutralColumn = 6;
+const neutralCellPath = `${framesRoot}/idle/${String(neutralColumn).padStart(2, "0")}.png`;
+await Bun.write(neutralCellPath, extendedNeutralCell);
+atlasComposites.push({ input: extendedNeutralCell, top: 0, left: neutralColumn * CELL_W });
+rowsOut[0]?.frames.push({
+  column: neutralColumn,
+  role: "v2-neutral",
+  source_animation: "IDLE1_1",
+  source_frame: extendedNeutralSource.sourceFrame + 1,
+  image_index: extendedNeutralSource.imageIndex,
+  cell: path.relative(root, neutralCellPath).replaceAll("\\", "/"),
+});
+
+const lookMetadata = await sharp(v2LookDirections).metadata();
+if (
+  lookMetadata.width !== ATLAS_W
+  || lookMetadata.height !== LOOK_DIRECTION_ROWS * CELL_H
+  || lookMetadata.channels !== 4
+  || !lookMetadata.hasAlpha
+) {
+  throw new Error(
+    `Expected ${v2LookDirections} to be a ${ATLAS_W}x${LOOK_DIRECTION_ROWS * CELL_H} RGBA image`,
+  );
+}
+
+for (let index = 0; index < LOOK_DIRECTIONS.length; index++) {
+  const direction = LOOK_DIRECTIONS[index];
+  if (direction === undefined) throw new Error(`missing look direction ${index}`);
+  const row = STANDARD_ROWS + Math.floor(index / COLUMNS);
+  const column = index % COLUMNS;
+  const cell = await sharp(v2LookDirections)
+    .extract({ left: column * CELL_W, top: (row - STANDARD_ROWS) * CELL_H, width: CELL_W, height: CELL_H })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let hasVisiblePixel = false;
+  for (let offset = 3; offset < cell.data.length; offset += 4) {
+    if (cell.data[offset] !== 0) {
+      hasVisiblePixel = true;
+      break;
+    }
+  }
+  if (!hasVisiblePixel) {
+    throw new Error(`Look-direction cell ${index} (${direction} degrees) is empty`);
+  }
+}
+
+atlasComposites.push({ input: v2LookDirections, top: STANDARD_ROWS * CELL_H, left: 0 });
+for (let lookRow = 0; lookRow < LOOK_DIRECTION_ROWS; lookRow++) {
+  const row = STANDARD_ROWS + lookRow;
+  rowsOut.push({
+    state: "look-direction",
+    row,
+    frames: Array.from({ length: COLUMNS }, (_, column) => ({
+      column,
+      direction_degrees: LOOK_DIRECTIONS[lookRow * COLUMNS + column],
+      source: path.relative(root, v2LookDirections).replaceAll("\\", "/"),
+    })),
+  });
 }
 
 const atlas = await sharp({
@@ -145,7 +225,11 @@ await Bun.write(spritesheetPng, atlas);
 await sharp(atlas).webp({ lossless: true, quality: 100, effort: 6 }).toFile(spritesheetWebp);
 
 const labelsSvg = `<svg width="${ATLAS_W}" height="${ATLAS_H}" xmlns="http://www.w3.org/2000/svg">${
-  ROW_SPECS.map(([state, row]) => `<text x="4" y="${row * CELL_H + 16}" font-family="monospace" font-size="13" fill="black">${state}</text>`).join("")
+  [
+    ...ROW_SPECS.map(([state, row]) => [state, row] as const),
+    ["look 000-157.5", 9] as const,
+    ["look 180-337.5", 10] as const,
+  ].map(([state, row]) => `<text x="4" y="${row * CELL_H + 16}" font-family="monospace" font-size="13" fill="black">${state}</text>`).join("")
 }${
   Array.from({ length: COLUMNS + 1 }, (_, c) => `<line x1="${c * CELL_W}" y1="0" x2="${c * CELL_W}" y2="${ATLAS_H}" stroke="rgb(160,160,160)" />`).join("")
 }${
@@ -167,6 +251,7 @@ const petJson = {
   displayName: "Clippy",
   description: "A classic paperclip assistant rebuilt from Microsoft Agent animation frames.",
   spritesheetPath: "spritesheet.webp",
+  spriteVersionNumber: 2,
 };
 await Bun.write(`${assetsPet}/pet.json`, JSON.stringify(petJson, null, 2) + "\n");
 await Bun.write(`${petDir}/pet.json`, JSON.stringify(petJson, null, 2) + "\n");
@@ -176,7 +261,7 @@ const review = {
   atlas: path.relative(root, spritesheetPng).replaceAll("\\", "/"),
   spritesheet_webp: path.relative(root, spritesheetWebp).replaceAll("\\", "/"),
   contact_sheet: path.relative(root, `${assetsPet}/contact-sheet.png`).replaceAll("\\", "/"),
-  pet_dir: petDir,
+  pet_dir: "${CODEX_HOME:-$HOME/.codex}/pets/clippy",
   rows: rowsOut,
 };
 await Bun.write(`${assetsPet}/review.json`, JSON.stringify(review, null, 2) + "\n");

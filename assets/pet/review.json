@@ -2,7 +2,7 @@
   "atlas": "assets/pet/spritesheet.png",
   "spritesheet_webp": "assets/pet/spritesheet.webp",
   "contact_sheet": "assets/pet/contact-sheet.png",
-  "pet_dir": "C:\\Users\\Dimava\\.codex\\pets\\clippy",
+  "pet_dir": "${CODEX_HOME:-$HOME/.codex}/pets/clippy",
   "rows": [
     {
       "state": "idle",
@@ -49,6 +49,14 @@
           "source_frame": 43,
           "image_index": 0,
           "cell": ".out/pet/frames/idle/05.png"
+        },
+        {
+          "column": 6,
+          "role": "v2-neutral",
+          "source_animation": "IDLE1_1",
+          "source_frame": 1,
+          "image_index": 0,
+          "cell": ".out/pet/frames/idle/06.png"
         }
       ]
     },
@@ -454,6 +462,98 @@
           "source_frame": 55,
           "image_index": 0,
           "cell": ".out/pet/frames/review/05.png"
+        }
+      ]
+    },
+    {
+      "state": "look-direction",
+      "row": 9,
+      "frames": [
+        {
+          "column": 0,
+          "direction_degrees": 0,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 1,
+          "direction_degrees": 22.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 2,
+          "direction_degrees": 45,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 3,
+          "direction_degrees": 67.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 4,
+          "direction_degrees": 90,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 5,
+          "direction_degrees": 112.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 6,
+          "direction_degrees": 135,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 7,
+          "direction_degrees": 157.5,
+          "source": "assets/pet/v2-look-directions.png"
+        }
+      ]
+    },
+    {
+      "state": "look-direction",
+      "row": 10,
+      "frames": [
+        {
+          "column": 0,
+          "direction_degrees": 180,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 1,
+          "direction_degrees": 202.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 2,
+          "direction_degrees": 225,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 3,
+          "direction_degrees": 247.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 4,
+          "direction_degrees": 270,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 5,
+          "direction_degrees": 292.5,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 6,
+          "direction_degrees": 315,
+          "source": "assets/pet/v2-look-directions.png"
+        },
+        {
+          "column": 7,
+          "direction_degrees": 337.5,
+          "source": "assets/pet/v2-look-directions.png"
         }
       ]
     }
