@@ -2,6 +2,10 @@
 
 Microsoft Agent Clippit/Clippy extracted into animated WebP and a Codex pet package.
 
+The pet uses the Codex v2 sprite format, including 16 clockwise looking directions
+in 22.5-degree steps after the 9 standard animation rows. The builder also places
+the required neutral/front frame in idle row column 6.
+
 > Licensing note: these generated assets are derived from Microsoft Clippit artwork and
 > animation data. Do not assume this repo grants redistribution rights for Microsoft assets.
 
@@ -24,6 +28,12 @@ To install a prebuilt pet without running anything, download `clippy-pet.zip` fr
 ### Build your own pet from these animations
 
 Pick a different mix of the 43 animations below for any of the 9 `/hatch` rows by editing `ROW_SPECS` in `scripts/build-clippy-pet.ts`, then re-run it. See [AGENTS.md](AGENTS.md#build-a-custom-pet-from-these-animations) for the row spec format, frame-sampling rules, and the cell geometry constants.
+
+The standard rows remain reproducible from the ACS source. The two v2 looking-direction
+rows are appended from [`assets/pet/v2-look-directions.png`](assets/pet/v2-look-directions.png).
+The ACS contains eight principal LOOK animations; the checked-in strip adds the eight
+intermediate poses required by Codex v2 and was produced and visually validated through
+the `/hatch` workflow.
 
 ## Animations
 

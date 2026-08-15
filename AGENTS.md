@@ -7,7 +7,7 @@ Repo notes for AI coding agents (Codex, Claude, others).
 Microsoft Clippit/Clippy ACS extracted into:
 
 - 43 animated WebPs (one per ACS animation), in `assets/animations/webp/`
-- A Codex-compatible pet package in `assets/pet/` (matches the `/hatch` skill spec: 1536x1872 transparent WebP atlas with 192x208 cells, 8 cols x 9 rows, plus `pet.json`)
+- A Codex-compatible v2 pet package in `assets/pet/` (1536x2288 transparent WebP atlas with 192x208 cells, 8 cols x 11 rows, plus `pet.json`)
 
 The Codex pet is published in releases as `clippy-pet.zip`. To install:
 
@@ -29,7 +29,8 @@ third-party/                 source files (NOT licensed for redistribution)
   decompress.wasm            ACS image decompressor from computernewb/MSAgent-Chat
 assets/
   animations/                derived: per-animation webp + sheets + strips + manifest.json
-  pet/                       derived: 8x9 atlas + pet.json + contact-sheet + review.json
+  pet/                       derived: 8x11 v2 atlas + pet.json + contact-sheet + review.json
+    v2-look-directions.png   source: 16 clockwise directions in two 8-cell rows
 scripts/                     all Bun TypeScript, use sharp for image work
   extract-acs-images.ts      ACS -> .out/acs-images/*.png + images.json
   split-clippy-animations.ts orchestrator: runs extract, then writes assets/animations/*
@@ -48,7 +49,7 @@ bun scripts/build-clippy-pet.ts          # also installs into ~/.codex/pets/clip
 bun scripts/update-readme-gallery.ts
 ```
 
-Build is reproducible: re-running produces byte-identical outputs (modulo paths in `assets/pet/review.json`). Multiple ACS animations share the same underlying frame data, so some webp files are byte-identical by design (e.g. CONGRATULATE/GETWIZARDY).
+Build is reproducible: re-running produces byte-identical outputs. The 9 standard rows come from the ACS extraction; the two v2 look-direction rows are appended from the checked-in `assets/pet/v2-look-directions.png` source. Multiple ACS animations share the same underlying frame data, so some webp files are byte-identical by design (e.g. CONGRATULATE/GETWIZARDY).
 
 ## Conventions
 
@@ -62,9 +63,9 @@ Build is reproducible: re-running produces byte-identical outputs (modulo paths 
 
 ## /hatch skill compatibility
 
-`assets/pet/spritesheet.webp` and `assets/pet/pet.json` together form a Codex pet that satisfies the `hatch-pet` skill's acceptance criteria: 1536x1872 transparent atlas, 192x208 cells, the 9 standard rows (`idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, `review`).
+`assets/pet/spritesheet.webp` and `assets/pet/pet.json` together form a Codex v2 pet that satisfies the `hatch-pet` skill's acceptance criteria: 1536x2288 transparent atlas, 192x208 cells, the 9 standard rows (`idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, `review`), the v2 neutral/front frame in idle row column 6, followed by two rows containing 16 clockwise looking directions.
 
-This pet is built by extraction + sampling, not by `$imagegen`. That bypasses the normal `/hatch` flow but produces a compatible artifact; do not run `/hatch` over this repo.
+The standard animation rows are built by extraction + sampling rather than `$imagegen`. The checked-in v2 look-direction source strip was produced and visually validated through `/hatch`; normal regeneration does not invoke image generation.
 
 ## Build a custom pet from these animations
 
@@ -92,4 +93,4 @@ Rules for editing:
 - The script samples frames evenly through each source animation via `sampleIndices`, so a long source animation becomes a smaller number of evenly-spaced poses.
 - After editing, re-run `bun scripts/build-clippy-pet.ts`. It writes `assets/pet/spritesheet.webp` + `pet.json` and installs them at `~/.codex/pets/clippy/`. To install under a different name, change the `id` in the generated `pet.json` (or edit it in the script before re-running) and move the folder to `~/.codex/pets/<your-name>/`.
 
-The pipeline is: read the animations manifest -> for each row, pick frames from one source animation -> trim/scale/center each frame into a cell -> composite into the atlas -> write PNG, lossless WebP, and a labeled contact sheet for QA. No `$imagegen` involved.
+The pipeline is: read the animations manifest -> for each standard row, pick frames from one source animation -> trim/scale/center each frame into a cell -> append the validated v2 direction strip -> composite the atlas -> write PNG, lossless WebP, and a labeled contact sheet for QA. No image generation occurs during the build.
